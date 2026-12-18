@@ -1,0 +1,122 @@
+/* links.html —— 链接与友站 */
+
+body {
+    background: linear-gradient(180deg, #f5f7fb 0%, #eef3ff 100%);
+    color: #1a1a2e;
+    font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.page-header {
+    margin: 28px 0 18px;
+    padding: 28px 30px;
+    background: linear-gradient(135deg, #203b6f 0%, #325ea8 100%);
+    color: #f8fbff;
+    border-radius: 24px;
+    box-shadow: 0 18px 42px rgba(24, 39, 70, 0.14);
+}
+
+.page-header h1 {
+    margin: 0 0 12px;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+}
+
+.page-header p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.7;
+    font-size: 1.02rem;
+}
+
+.link-section {
+    margin-top: 28px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 22px;
+    padding: 24px 24px 18px;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.06);
+}
+
+.link-section h2 {
+    margin: 0 0 18px;
+    font-size: 1.5rem;
+    color: #0f172a;
+}
+
+.link-section p {
+    margin: 0 0 20px;
+    color: #475569;
+}
+
+.link-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.link-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 150px;
+    padding: 20px 18px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #ffffff 0%, #f7f9ff 100%);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: 0 10px 18px rgba(15, 23, 42, 0.04);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.link-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 30px rgba(15, 23, 42, 0.08);
+}
+
+.link-card .tag {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.12);
+    color: #1d4ed8;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.link-card h3 {
+    margin: 12px 0 8px;
+    font-size: 1.2rem;
+    color: #0f172a;
+}
+
+.link-card p {
+    margin: 0;
+    color: #475569;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.link-card .action {
+    margin-top: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding: 9px 16px;
+    background: #111827;
+    color: #ffffff;
+    font-weight: 600;
+    width: fit-content;
+}
+
+@media (max-width: 680px) {
+    .page-header {
+        padding: 22px 18px;
+    }
+    .link-section {
+        padding: 18px 16px 14px;
+    }
+}

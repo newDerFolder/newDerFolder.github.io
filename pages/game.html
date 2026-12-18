@@ -4,84 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>我的游戏作品集</title>
-    <!-- 引用 Pico.css 做基础样式 -->
+    <meta name="description" content="newDerFolder 的游戏作品合集：对决之塔7、gsDanmu 弹幕冲击、斩击之刃2、EasyRoguelite 等，支持下载与在线游玩">
+    <meta name="theme-color" content="#f8f9fb">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <!-- Pico.css 基础样式 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
-    <!-- 引入游戏卡片组件（样式也在里面） -->
-    <script src="/js/GameCard.js"></script>
-    <style>
-        body {
-            background: #f8f9fb;
-            color: #111827;
-        }
-        main.container {
-            padding: 24px 0 40px;
-        }
-        nav {
-            position: sticky;
-            top: 0;
-            background: rgba(255,255,255,0.96);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(226,232,240,0.9);
-            z-index: 999;
-            padding: 12px 0;
-            margin-bottom: 20px;
-        }
-        nav ul {
-            justify-content: center;
-        }
-        nav a {
-            color: #1a1a2e !important;
-        }
-        h1 {
-            color: #111827;
-            margin-top: 0;
-        }
-        p {
-            color: #334155;
-        }
-        .overview {
-            background: #ffffff;
-            border: 1px solid rgba(226,232,240,0.8);
-            border-radius: 18px;
-            padding: 22px 24px;
-            box-shadow: 0 15px 30px rgba(15,23,42,0.05);
-            margin-bottom: 24px;
-        }
-        .overview a {
-            color: #1d4ed8;
-            text-decoration: none;
-        }
-        .overview a:hover {
-            text-decoration: underline;
-        }
-        footer {
-            margin-top: 40px;
-            text-align: center;
-            color: #475569;
-        }
-        @media (max-width: 600px) {
-            .overview {
-                padding: 18px 18px;
-            }
-        }
-    </style>
+    <!-- 全站公共样式 -->
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <!-- 本页样式 -->
+    <link rel="stylesheet" href="../assets/css/game.css">
+    <!-- 游戏卡片组件样式 -->
+    <link rel="stylesheet" href="../assets/css/game-card.css">
+    <!-- 全站导航组件 -->
+    <script src="../assets/js/site.js" defer></script>
+    <!-- 游戏卡片组件 -->
+    <script src="../assets/js/game-card.js" defer></script>
 </head>
-<body>
-    <main class="container">
-        <nav>
-            <ul>
-                <li><a href="/scene/page/home.html" role="button" class="outline">🏠 返回首页</a></li>
-            </ul>
-        </nav>
+<body data-page="game">
+    <site-nav></site-nav>
 
+    <main class="container">
         <section class="overview">
             <h1>🎮 我的游戏作品</h1>
             <p>以下是我开发的一些游戏，点击下载或跳转即可体验。</p>
-            <p>无法下载或速度过慢？可通过 <a href="https://pan.quark.cn/s/8c8e374cddae" target="_blank">网盘途径下载</a>。</p>
+            <p>无法下载或速度过慢？可通过 <a href="https://pan.quark.cn/s/8c8e374cddae" target="_blank" rel="noopener noreferrer">网盘途径下载</a>。</p>
         </section>
 
-<game-card 
-    title="对决之塔7 近未来灰色地带" 
+<game-card
+    title="对决之塔7 近未来灰色地带"
     year="2026开发中..."
     game-version="-0.7"
     desc="《对决之塔7 近未来灰色地带》是一款以近未来灰色地带为主题的战争策略游戏，
@@ -89,16 +39,15 @@
     本作是对决之塔系列的第7作和在Godot引擎上的第一作，本作在养成系统上大幅度做出开发，
     玩家需提升科技，解锁新的兵种和提升兵种的作战能力，以应对更为艰难的战斗。
     本作中也首次测试了服务器的使用，未来我们将会使用更多网络相关的服务。"
-    image="/image/对决之塔7.png">
+    image="../assets/images/games/tower-of-duel-7.png">
 
     <download platform="Windows" url="https://github.com/newDerFolder/Tower-of-Duel-7-Pixel-Geometry-releases/releases"></download>
     <download platform="Android" url="https://github.com/newDerFolder/Tower-of-Duel-7-Pixel-Geometry-releases/releases"></download>
 
-</game-card>            
+</game-card>
 
-
-<game-card 
-    title="gsDanmu 弹幕冲击:旧日存储器" 
+<game-card
+    title="gsDanmu 弹幕冲击:旧日存储器"
     year="2025"
     game-version="-final"
     desc="一款融合弹幕射击与ARPG的2D即时战斗游戏。玩家将操作性转后的美少女们，
@@ -112,94 +61,94 @@
 但请相信，这并非终点，而是新的起点。通过这个项目的历练，我的开发技术已日趋成熟，完全有能力将更宏大的构想变为现实。
 请大家继续关注我的其他作品，我会将在这里未能实现的梦想，在下一个项目中以更完美的姿态呈现给大家！"
     emoji="🚀"
-    image="/image/gsDanmu.png">  <!-- 新增这一行，指向你的图片 -->
+    image="../assets/images/games/gs-danmu.png">
 
     <download platform="Windows" url="https://github.com/newDerFolder/gsDanmu-releases/releases/download/final/gsDanmu.exe"></download>
     <download platform="Android" url="https://github.com/newDerFolder/gsDanmu-releases/releases/download/final/gsDanmu.apk"></download>
 
 </game-card>
 
-<game-card 
-    title="SlashBlade2 斩击之刃2" 
+<game-card
+    title="SlashBlade2 斩击之刃2"
     year="2024"
     game-version="-final"
     desc="当时做着练手的一个小游戏,做得挺简陋的，不过它却是编程猫平台的这个系列在Godot引擎上的续作。"
     emoji="🚀"
-    image="/image/Slash Blade 2.png">  <!-- 新增这一行，指向你的图片 -->
+    image="../assets/images/games/slash-blade-2.png">
 
     <download platform="Windows" url="https://github.com/newDerFolder/Slash-Blade-2-releases/releases/download/final/SlashBlade2.exe"></download>
     <download platform="Android" url="https://github.com/newDerFolder/Slash-Blade-2-releases/releases/download/final/SlashBlade2.apk"></download>
 
 </game-card>
 
-    <game-card 
-    title="EasyRoguelite 简单肉鸽" 
+    <game-card
+    title="EasyRoguelite 简单肉鸽"
     year="2024"
     game-version="-final"
     desc="当时做着练手的一个类吸血鬼幸存者小游戏,做得挺简陋的.我二六年还心血来潮给他加上了godot 4.7的摇杆，还导了安卓版本。"
     emoji="🚀"
-    image="/image/EasyRoguelite.png">  <!-- 新增这一行，指向你的图片 -->
+    image="../assets/images/games/easy-roguelite.png">
 
     <download platform="Windows" url="https://github.com/newDerFolder/easyRoguelite-releases/releases/download/final/easyRoguelite.exe"></download>
     <download platform="Android" url="https://github.com/newDerFolder/easyRoguelite-releases/releases/download/final/easyRoguelite.apk"></download>
 
 </game-card>
 
-<game-card 
-    title="种植园与火枪" 
+<game-card
+    title="种植园与火枪"
     year="2024"
     game-version="0.6"
     desc="工业时代，火枪与大炮取代了刀剑，齿轮与蒸汽加速了发展。在游戏中，玩家将扮演一名州长建设自己的领地，种植作物，同时也要训练部队，征战沙场。本作中还加入了网络海外殖民地的争夺战，这意味着玩家可以与其他玩家进行服务器上殖民地的争夺。"
     link="https://shequ.codemao.cn/mobile/work?workid=228605883&type=18"
-    image="/image/种植园与火枪.png"
+    image="../assets/images/games/plantation-and-musket.png"
     mode="web">
 </game-card>
 
-<game-card 
-    title="弹幕冲击 暗轮新月" 
+<game-card
+    title="弹幕冲击 暗轮新月"
     year="2023"
     game-version="0.13"
     desc="《弹幕冲击暗轮新月》是弹幕冲击系列在编程猫平台上成熟阶段的系列第二作，在装备系统上的初次尝试，本作引入了随机掉落装备和三个自由装备槽的设定，需要通过装备的搭配形成更强大的战斗力。"
     link="https://shequ.codemao.cn/mobile/work?workid=202602087&type=18"
-    image="/image/弹幕冲击暗轮新月.png"
+    image="../assets/images/games/danmaku-dark-crescent.png"
     mode="web">
 </game-card>
 
-<game-card 
-    title="弹幕冲击 战斗小队" 
+<game-card
+    title="弹幕冲击 战斗小队"
     year="2023"
     game-version="正式版+DLC"
     desc="《弹幕冲击战斗小队》是系列编程猫平台上走向完善的第一作，多个风格迥异技能独特的角色可供选择战斗并提升武器等级来打造战斗小队吧。
 《弹幕冲击战斗小队》是由玩个der工作室制作的二维16x和32x像素画风游戏."
     link="https://shequ.codemao.cn/mobile/work?workid=192737183&type=18"
-    image="/image/弹幕冲击战斗小队.png"
+    image="../assets/images/games/danmaku-battle-squad.png"
     mode="web">
 </game-card>
 
-<game-card 
-    title="自由生存者emoji2" 
+<game-card
+    title="自由生存者emoji2"
     year="2023"
     game-version="正式版"
     desc="自由生存者emoji系列的正统第二作,相较于首发的第一作，本作已经拥有相对成熟的游戏体验。\n
     扮演表情符号,在这里自由探索这片地方,收集物品，拾取或制造武器，在这片土地上生存并击败最终军阀。"
     link="https://shequ.codemao.cn/mobile/work?workid=101981501&type=18"
-    image="/image/自由生存者emoji2.png"
+    image="../assets/images/games/survivor-emoji-2.png"
     mode="web">
 </game-card>
 
-<game-card 
-    title="自由生存者emoji" 
+<game-card
+    title="自由生存者emoji"
     year="2020"
     game-version="-final"
     desc="当时在编程猫平台的第一个作品，非常粗糙简陋，但却是一切的开始。\n
     当时想做一个超级开放，超级自由的生存游戏。但你知道吗？他最开始的时候还叫生存极速版，
     这可能只有寥寥数人知道。不过这个系列在后面也是成为了我们工作室的主力系列。"
     link="https://shequ.codemao.cn/mobile/work?workid=101981501&type=18"
-    image="/image/自由生存者emoji.png"
+    image="../assets/images/games/survivor-emoji.png"
     mode="web">
 </game-card>
 
-        <footer style="margin-top: 40px; text-align: center; color: #6c757d;">
+        <footer>
             <small>编程猫平台中还有许多作品没有收录进该网站，可自行前往探索。加入社群获取更多及时讯息或是交流与其他人</small>
         </footer>
     </main>

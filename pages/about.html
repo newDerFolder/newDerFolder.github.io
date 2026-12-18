@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我</title>
+    <meta name="description" content="新建文件夹（I'm 新建der文件夹）的个人简介：游戏艺术家、软件工程师，Godot 引擎创作者">
+    <meta name="theme-color" content="#eef2f7">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <!-- Pico.css 基础样式 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <!-- 全站公共样式 -->
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <!-- 本页样式 -->
+    <link rel="stylesheet" href="../assets/css/about.css">
+    <!-- 全站导航组件 -->
+    <script src="../assets/js/site.js" defer></script>
+    <!-- 本页脚本：技能卡片滚动显现 -->
+    <script src="../assets/js/about.js" defer></script>
+</head>
+<body data-page="about">
+    <site-nav></site-nav>
+
+    <main class="page-wrap" id="aboutPage">
+        <div class="background-panel"></div>
+        <div class="background-overlay"></div>
+
+        <div class="content-shell">
+            <section class="about-card">
+                <div class="profile-top">
+                    <div class="avatar">
+                        <img src="../assets/images/avatars/ts-avatar.jpg" alt="头像">
+                    </div>
+                    <div class="profile-meta">
+                        <div class="name-title">
+                            <h1>I'm 新建der文件夹</h1>
+                        </div>
+                        <p class="intro">我是一名游戏艺术家(自称)，有6年游戏开发经历，老朋友可能还记得我以前是"快乐der某人",现在用Godot引擎创作游戏。</p>
+                        <div class="tag-row">
+                            <span class="tag">游戏艺术家</span>
+                            <span class="tag">软件工程师</span>
+                            <span class="tag">苦役竞赛生</span>
+                        </div>
+                        <a href="home.html" class="home-link">去首页看看</a>
+                        <small>下滑查看更多信息</small>
+                    </div>
+                </div>
+            </section>
+
+            <section class="detail-card" id="techCard">
+                <p class="detail-header">我的领域</p>
+                <div class="skill-groups">
+                    <div class="skill-group">
+                        <h3>游戏开发(拿手好戏)</h3>
+                        <div class="skill-list">
+                            <span class="skill-pill">Godot</span>
+                            <span class="skill-pill">GDScript</span>
+                            <span class="skill-pill">插件开发</span>
+                            <span class="skill-pill">框架开发</span>
+
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <h3>软件开发(第二梯队)</h3>
+                        <div class="skill-list">
+                            <span class="skill-pill">Flutter</span>
+                            <span class="skill-pill">Dart</span>
+                            <span class="skill-pill">原生Android</span>
+                            <span class="skill-pill">Java</span>
+                            <span class="skill-pill">Kotlin</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <h3>人工智能与硬件(杂项)</h3>
+                        <div class="skill-list">
+                            <span class="skill-pill">Python</span>
+                            <span class="skill-pill">LangChain</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <h3>网页开发(杂项)</h3>
+                        <div class="skill-list">
+                            <span class="skill-pill">Html</span>
+                            <span class="skill-pill">CSS</span>
+                            <span class="skill-pill">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

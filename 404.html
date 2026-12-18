@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>页面不存在 - 我的作品集</title>
+    <meta name="theme-color" content="#f8f9fb">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <script>
+        // 旧版页面地址 /scene/page/<name>.html → 新地址 /pages/<name>.html
+        (function () {
+            var PAGES = ['home', 'game', 'software', 'tools', 'community', 'milestone', 'about', 'links'];
+            var match = window.location.pathname.match(/^\/scene\/page(?:\/(.*))?$/i);
+            if (!match) return;
+
+            var rest = (match[1] || '').replace(/\/+$/, '');
+            if (rest.indexOf('/') !== -1) return;
+
+            var name = (rest ? rest.replace(/\.html$/i, '') : 'home').toLowerCase();
+            if (PAGES.indexOf(name) === -1) return;
+
+            window.location.replace('/pages/' + name + '.html' + window.location.search + window.location.hash);
+        })();
+    </script>
+    <style>
+        body {
+            background: #f8f9fb;
+            color: #1a1a2e;
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 18px;
+            padding: 32px 28px;
+            max-width: 460px;
+            box-shadow: 0 16px 35px rgba(15, 23, 42, 0.08);
+            text-align: center;
+        }
+        .card .icon {
+            font-size: 3rem;
+            margin-bottom: 8px;
+        }
+        .card h1 {
+            margin: 0 0 12px;
+            font-size: 1.5rem;
+            color: #111827;
+        }
+        .card p {
+            margin: 0 0 12px;
+            color: #475569;
+            line-height: 1.6;
+        }
+        .card a.home-btn {
+            display: inline-block;
+            margin-top: 8px;
+            background: #1a1a2e;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 28px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+        .card .hint {
+            margin-top: 18px;
+            font-size: 0.88rem;
+            color: #64748b;
+        }
+        .card code {
+            background: #f1f5f9;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">😵</div>
+        <h1>页面不存在或已移动</h1>
+        <p>你访问的页面可能已被删除、重命名，或者暂时不可用。</p>
+        <p><a href="/pages/home.html" class="home-btn">返回首页</a></p>
+        <p class="hint">如果你收藏的是旧地址（<code>/scene/page/...</code>），页面会自动跳转到新地址。</p>
+        <noscript>
+            <p class="hint">你的浏览器未启用 JavaScript，可能需要手动前往 <code>/pages/home.html</code>。</p>
+        </noscript>
+    </div>
+</body>
+</html>

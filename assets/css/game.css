@@ -1,0 +1,43 @@
+/* game.html —— 游戏作品集页面样式（<game-card> 组件样式见 game-card.css） */
+
+body {
+    background: #f8f9fb;
+    color: #111827;
+}
+
+main.container {
+    padding: 24px 0 40px;
+}
+
+h1 {
+    color: #111827;
+    margin-top: 0;
+}
+
+p {
+    color: #334155;
+}
+
+.overview {
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 18px;
+    padding: 22px 24px;
+    box-shadow: 0 15px 30px rgba(15, 23, 42, 0.05);
+    margin-bottom: 24px;
+}
+
+.overview a {
+    color: #1d4ed8;
+    text-decoration: none;
+}
+
+.overview a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .overview {
+        padding: 18px 18px;
+    }
+}

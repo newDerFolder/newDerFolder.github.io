@@ -1,0 +1,94 @@
+/* ============================================================
+   base.css —— 全站公共样式
+   加载顺序：Pico CDN → base.css → 各页面 CSS
+   各页面只覆盖自己需要的 body 背景/文字颜色等规则。
+   ============================================================ */
+
+:root {
+    --site-text: #1a1a2e;
+    --site-text-strong: #111827;
+    --site-muted: #6c757d;
+    --site-bg: #f8f9fb;
+    --site-surface: #ffffff;
+    --site-border: rgba(226, 232, 240, 0.9);
+    --site-accent: #1d4ed8;
+    --site-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+/* ===== 站点导航栏（由 assets/js/site.js 的 <site-nav> 渲染） ===== */
+site-nav {
+    display: block;
+    position: sticky;
+    top: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(230, 230, 230, 0.9);
+    z-index: 999;
+    padding: 10px 0;
+}
+
+/* 脚本加载前先预留导航高度，避免布局跳动 */
+site-nav:not(:defined) {
+    min-height: 59px;
+}
+
+site-nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin: 0 auto;
+    padding: 0 18px;
+    max-width: 1200px;
+    list-style: none;
+}
+
+site-nav ul li {
+    margin: 0;
+    padding: 0;
+}
+
+site-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    white-space: nowrap;
+    color: #1a1a2e !important;
+}
+
+/* 当前所在页面高亮 */
+site-nav a[aria-current="page"],
+site-nav a[aria-current="page"]:hover,
+site-nav a[aria-current="page"]:focus-visible {
+    background: #1a1a2e;
+    border-color: #1a1a2e;
+    color: #ffffff !important;
+}
+
+/* ===== 页面主体与页脚 ===== */
+main.container {
+    padding-bottom: 40px;
+}
+
+footer {
+    margin-top: 40px;
+    text-align: center;
+    color: var(--site-muted);
+}
+
+/* ===== 小屏适配 ===== */
+@media (max-width: 600px) {
+    site-nav {
+        padding: 6px 0;
+    }
+    site-nav ul {
+        gap: 4px 8px;
+        padding: 0 10px;
+    }
+    site-nav a {
+        font-size: 0.78rem;
+        padding: 6px 10px !important;
+    }
+}

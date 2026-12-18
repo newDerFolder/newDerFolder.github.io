@@ -1,1 +1,183 @@
 # newDerFolder.github.io
+
+「新建文件夹」的个人作品集网站。
+
+纯静态站点（HTML + CSS + 原生 JavaScript），没有任何构建工具或第三方前端框架，
+通过 GitHub Pages 直接托管，推送 `main` 分支即可上线。
+
+## 目录结构
+
+```
+.
+├── index.html                  # 站点入口，自动跳转到 pages/home.html
+├── 404.html                    # 404 页面 + 旧版 /scene/page/*.html 链接自动跳转
+├── .nojekyll                   # 关闭 GitHub Pages 的 Jekyll 处理
+├── .gitignore
+├── README.md
+├── pages/                      # 各个页面（同级目录，互相以文件名链接）
+│   ├── home.html               # 首页
+│   ├── game.html               # 游戏作品集（使用 <game-card> 组件）
+│   ├── software.html           # 软件下载（施工中）
+│   ├── tools.html              # 开发工具下载
+│   ├── community.html          # 交流群 / 社区
+│   ├── milestone.html          # 个人里程碑
+│   ├── links.html              # 友站与社交链接
+│   └── about.html              # 关于我
+└── assets/
+    ├── css/
+    │   ├── base.css            # 全站公共样式：变量、<site-nav> 导航、footer 等
+    │   ├── home.css  about.css  game.css  software.css
+    │   ├── tools.css  community.css  milestone.css  links.css
+    │   └── game-card.css       # <game-card> 组件样式
+    ├── js/
+    │   ├── site.js             # 全站导航组件 <site-nav>
+    │   ├── game-card.js        # 游戏卡片组件 <game-card>
+    │   ├── about.js            # about 页滚动显现效果
+    │   └── milestone.js        # milestone 页施工提示弹窗
+    └── images/
+        ├── favicon.svg
+        ├── avatars/            # 头像
+        ├── backgrounds/        # 背景图
+        └── games/              # 游戏截图 / 宣传图
+```
+
+站点基础样式依赖 CDN 上的 [Pico.css](https://picocss.com/)（v1），
+加载顺序为：Pico CDN → `base.css` → 本页 CSS → `defer` 脚本。
+
+## 本地预览
+
+在项目根目录启动任意静态文件服务器即可，例如：
+
+```bash
+python -m http.server 8000
+```
+
+然后访问 <http://localhost:8000/>（会自动跳转到 `pages/home.html`）。
+
+> 注意：`python -m http.server` 不会像 GitHub Pages 那样在找不到页面时返回
+> `404.html`，因此旧链接自动跳转需要在部署后验证。
+
+## 页面约定
+
+每个 `pages/*.html` 遵循相同的结构：
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>页面标题</title>
+    <meta name="description" content="页面简介">
+    <meta name="theme-color" content="#f8f9fb">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/<页面>.css">
+    <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-page="<页面名，如 home>">
+    <site-nav></site-nav>
+
+    <main class="container">
+        <!-- 页面内容 -->
+    </main>
+</body>
+</html>
+```
+
+- 页面里不要写内联 `<style>` / `<script>` / `onclick`，样式和脚本都放到 `assets/` 下。
+- 页面位于 `pages/`，引用资源一律用相对路径 `../assets/...`，页面之间直接写文件名（如 `game.html`）。
+- CSS 文件里的 `url(...)` 相对于 **CSS 文件自身** 解析（如 `about.css` 中为 `url("../images/backgrounds/ts-background.png")`）。
+- 外链使用 `target="_blank"` 时一律补 `rel="noopener noreferrer"`。
+
+## 导航栏如何维护
+
+所有页面共用 `<site-nav></site-nav>` 组件，导航项只在 `assets/js/site.js` 的 `NAV_ITEMS` 中维护：
+
+```js
+const NAV_ITEMS = [
+    { page: 'home', href: 'home.html', label: '🏠 首页' },
+    // ...
+];
+```
+
+- `href` 是相对 `pages/` 目录的文件名；
+- 当前页高亮由 `<body data-page="...">` 判断（`page` 字段与 `data-page` 对应），样式在 `base.css` 的 `site-nav a[aria-current="page"]` 中；
+- 新增页面时：在 `pages/` 下新建 HTML、在 `NAV_ITEMS` 添加一项，并同步更新 `404.html` 中的 `PAGES` 列表（仅旧地址跳转用）。
+
+## 如何添加一个游戏卡片
+
+在 `pages/game.html` 的 `<game-card>` 区域追加元素即可。`game.html` 已同时引入
+`assets/css/game-card.css` 与 `assets/js/game-card.js`。
+
+属性说明：
+
+| 属性 | 说明 |
+|---|---|
+| `title` | 游戏名称 |
+| `desc` | 游戏简介，文本中的字面量 `\n` 会渲染为换行 |
+| `image` | 截图路径（相对 `pages/game.html`，如 `../assets/images/games/xxx.png`） |
+| `emoji` | 没有 `image` 时显示的 emoji（默认 🎮） |
+| `year` | 年份 / 开发状态 |
+| `game-version` | 版本号（会显示为 `v版本号`） |
+| `mode` | `web` 表示在线游玩；省略为下载模式 |
+| `link` | `mode="web"` 时的游玩链接；下载模式下没有 `<download>` 子元素时作为兜底下载链接 |
+
+下载模式（通过子元素 `<download platform="平台名" url="下载地址">` 声明各平台）：
+
+```html
+<game-card
+    title="游戏名"
+    year="2025"
+    game-version="1.0"
+    desc="游戏简介"
+    image="../assets/images/games/game-name.png">
+
+    <download platform="Windows" url="https://example.com/game.exe"></download>
+    <download platform="Android" url="https://example.com/game.apk"></download>
+
+</game-card>
+```
+
+在线游玩模式：
+
+```html
+<game-card
+    title="游戏名"
+    year="2024"
+    game-version="1.0"
+    desc="游戏简介"
+    link="https://example.com/play"
+    image="../assets/images/games/game-name.png"
+    mode="web">
+</game-card>
+```
+
+## 图片与命名规范
+
+- 所有文件名（页面、样式、脚本、图片）统一使用 **小写英文 + kebab-case**，不使用中文或空格；
+- 游戏截图、宣传图放 `assets/images/games/`，头像放 `assets/images/avatars/`，背景图放 `assets/images/backgrounds/`；
+- 新增图片后记得同时更新引用路径。
+
+## 部署与旧链接兼容
+
+- 仓库为 GitHub Pages 用户站点（`newDerFolder.github.io`），站点从仓库根目录直接发布；
+- `.nojekyll` 为空文件，用来跳过 Jekyll 处理、按原样发布静态文件；
+- 旧版页面地址 `/scene/page/<name>.html` 会命中 `404.html`，其中的脚本会自动跳转到
+  `/pages/<name>.html`（保留查询参数与 hash）；未知路径则显示 404 提示页和返回首页按钮。
+
+### 旧 → 新路径对照
+
+| 旧路径 | 新路径 |
+|---|---|
+| `/scene/page/home.html` | `/pages/home.html` |
+| `/scene/page/game.html` | `/pages/game.html` |
+| `/scene/page/software.html` | `/pages/software.html` |
+| `/scene/page/tools.html` | `/pages/tools.html` |
+| `/scene/page/community.html` | `/pages/community.html` |
+| `/scene/page/milestone.html` | `/pages/milestone.html` |
+| `/scene/page/about.html` | `/pages/about.html` |
+| `/scene/page/links.html` | `/pages/links.html` |
+| `/js/GameCard.js` | `/assets/js/game-card.js` |
+| `/image/*.png`、`/image/*.jpg` | `/assets/images/{games,avatars,backgrounds}/*.{png,jpg}` |
