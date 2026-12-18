@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章 - 我的作品集</title>
+    <meta name="description" content="新建der文件夹的文章：游戏开发日志、Godot 插件笔记和一些日常随想">
+    <meta name="theme-color" content="#fffdf6">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <!-- 字体：Nunito（正文） + 站酷快乐体（标题） -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/nunito@5/index.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zcool-kuaile@5/400.css">
+    <!-- Pico.css 基础样式 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <!-- 全站公共样式 -->
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <!-- 本页样式 -->
+    <link rel="stylesheet" href="../assets/css/articles.css">
+    <!-- 全站导航组件 -->
+    <script src="../assets/js/site.js" defer></script>
+    <!-- 文章脚本：Markdown 渲染 + 文章列表 / 阅读 -->
+    <script src="../assets/js/markdown.js" defer></script>
+    <script src="../assets/js/articles.js" defer></script>
+</head>
+<body data-page="articles">
+    <site-nav></site-nav>
+    <about-widget></about-widget>
+
+    <main class="container">
+        <header class="page-header">
+            <h1>📝 文章</h1>
+            <p>这里是我的开发日志、作品记录和一些日常想法，所有文章都来自 <code>articles/</code> 文件夹里的 Markdown 文件。</p>
+        </header>
+
+        <!-- 文章列表 -->
+        <section id="articleListView" aria-live="polite">
+            <div id="articleList" class="article-list">
+                <div class="article-status">📖 文章加载中...</div>
+            </div>
+        </section>
+
+        <!-- 文章阅读 -->
+        <section id="articleDetailView" class="article-detail" hidden>
+            <a class="article-back" href="#">← 返回文章列表</a>
+            <div id="articleDetailBody"></div>
+        </section>
+
+        <footer>
+            <small>用 Markdown 记录每一个想法的诞生 📝</small>
+        </footer>
+    </main>
+</body>
+</html>

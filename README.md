@@ -19,19 +19,28 @@
 │   ├── game.html               # 游戏作品集（使用 <game-card> 组件）
 │   ├── software.html           # 软件下载（施工中）
 │   ├── tools.html              # 开发工具下载
+│   ├── articles.html           # 文章列表与阅读（读取 articles/ 下的 Markdown）
 │   ├── community.html          # 交流群与友站（Q 群 + 社交平台 / 友站链接）
 │   ├── milestone.html          # 个人里程碑
 │   ├── links.html              # 旧地址跳转页 → community.html
 │   └── about.html              # 关于我
+├── articles/                   # 文章内容目录：Markdown 文件 + 索引
+│   ├── index.json              # 文章文件名清单（新增文章时在这里登记）
+│   ├── welcome.md              # 欢迎来到我的文章小站
+│   ├── godot-notes.md          # 在 Godot 里做联机功能的一些小记
+│   ├── tower-of-duel-7-online.md   # 对决之塔7联机对战上线（原首页推广）
+│   └── subculture-revolution.md    # Subcultural Revolution · 亚文化革命（原首页推广）
 └── assets/
     ├── css/
     │   ├── base.css            # 全站公共样式：变量、<site-nav> 导航、footer 等
     │   ├── home.css  about.css  game.css  software.css
-    │   ├── tools.css  community.css  milestone.css
+    │   ├── tools.css  articles.css  community.css  milestone.css
     │   └── game-card.css       # <game-card> 组件样式
     ├── js/
     │   ├── site.js             # 全站组件：<site-nav> 导航、<about-widget> 左侧小部件、设置弹窗
     │   ├── game-card.js        # 游戏卡片组件 <game-card>
+    │   ├── markdown.js         # 轻量 Markdown 渲染器（window.renderMarkdown，无第三方依赖）
+    │   ├── articles.js         # 文章页：读取 articles/ 并渲染列表 / 阅读页
     │   ├── about.js            # about 页滚动显现效果
     │   └── milestone.js        # milestone 页施工提示弹窗
     └── images/
@@ -103,6 +112,29 @@ python -m http.server 8000
 - 每个页面左侧的 About Me 小卡片由 `<about-widget>` 渲染（`assets/js/site.js` 中维护内容），在宽度 ≥ 1100px 的屏幕上显示为左侧粘性栏（`body.aw-on` 会把页面变成「左栏 + 右栏」网格）；窄屏下自动隐藏，不占布局。「关于我」页本身不放这个小部件。
 - 导航最右侧的齿轮按钮打开「网站设置」弹窗，其中的开关控制小部件的显示/隐藏，选择保存在 `localStorage` 的 `ndf:about-widget` 键（`'on'` / `'off'`，默认开启）。
 - 设置弹窗的 DOM 由 `site.js` 动态创建并挂到 `<body>`，样式在 `base.css` 的 `.site-settings-*` 中。
+
+## 文章页（Markdown）
+
+文章页面是 `pages/articles.html`，它通过 `fetch()` 读取仓库根目录 `articles/` 文件夹里的 Markdown 文件并渲染：
+
+- `articles/index.json` 是文章清单（`{"articles": ["文件名.md", ...]}`，也支持直接写文件名数组）——静态网站无法列出目录内容，所以新增文章时需要在清单里登记文件名；
+- 每个 `.md` 文件开头可写 front matter：
+
+```markdown
+---
+title: 文章标题
+date: 2026-12-18
+tags: 标签一, 标签二
+summary: 列表页展示的一句话简介
+---
+
+正文从这里开始……
+```
+
+- 文章列表按 `date` 倒序排列；点击卡片进入阅读页（地址形如 `articles.html#文件名去掉.md`，也支持 `?post=slug`），「返回文章列表」按钮回到列表；
+- 正文由 `assets/js/markdown.js`（无第三方依赖）渲染，支持标题、段落、粗体/斜体/删除线、行内代码、围栏代码块、引用、有序/无序列表、链接、图片、分隔线；渲染前会转义 HTML；正文里的相对链接（如 `community.html`）相对于 `pages/articles.html` 解析；
+- 新增文章两步：在 `articles/` 下新建 `.md` 文件 → 把文件名加入 `articles/index.json`；
+- 读取 Markdown 用的是 `fetch()`，需要通过本地服务器或线上地址（http / https）访问，直接双击打开 html 文件会提示加载失败。
 
 ## 导航栏如何维护
 
