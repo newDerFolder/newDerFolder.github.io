@@ -9,10 +9,55 @@
     const listView = document.getElementById('articleListView');
     const detailView = document.getElementById('articleDetailView');
     const listEl = document.getElementById('articleList');
+    const filterEl = document.getElementById('articleYearFilter');
     const detailBody = document.getElementById('articleDetailBody');
     if (!listView || !detailView || !listEl || !detailBody) return;
 
     let articles = [];
+    let activeYear = 'all';
+
+    // 文章的年份：优先取 front matter 的 date，其次取文件所在年份文件夹
+    function articleYear(article) {
+        const fromDate = String(article.date || '').match(/^(\d{4})/);
+        if (fromDate) return fromDate[1];
+        const fromFile = String(article.file || '').match(/^(\d{4})\//);
+        return fromFile ? fromFile[1] : '';
+    }
+
+    function filteredArticles() {
+        if (activeYear === 'all') return articles;
+        return articles.filter((article) => articleYear(article) === activeYear);
+    }
+
+    function renderFilter() {
+        if (!filterEl) return;
+        const years = Array.from(new Set(articles.map(articleYear).filter(Boolean)))
+            .sort((a, b) => b.localeCompare(a));
+        if (!years.length) {
+            filterEl.innerHTML = '';
+            filterEl.hidden = true;
+            return;
+        }
+        if (activeYear !== 'all' && years.indexOf(activeYear) === -1) {
+            activeYear = 'all';
+        }
+        const options = ['all'].concat(years);
+        filterEl.hidden = false;
+        filterEl.innerHTML = options.map((year) => {
+            const isAll = year === 'all';
+            const count = isAll
+                ? articles.length
+                : articles.filter((article) => articleYear(article) === year).length;
+            const active = year === activeYear;
+            return (
+                '<button type="button" class="article-year-btn' + (active ? ' active' : '') +
+                '" data-year="' + year + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+                (isAll ? '全部' : esc(year)) +
+                '<span class="article-year-count">' + count + '</span>' +
+                '</button>'
+            );
+        }).join('');
+    }
 
     function esc(text) {
         return String(text == null ? '' : text)
@@ -39,7 +84,13 @@
                 '<div class="article-status">📭 还没有文章，去 <code>articles/</code> 文件夹里写第一篇吧～</div>';
             return;
         }
-        listEl.innerHTML = articles.map((article) => {
+        const items = filteredArticles();
+        if (!items.length) {
+            listEl.innerHTML =
+                '<div class="article-status">📭 ' + esc(activeYear) + ' 年暂时还没有文章～</div>';
+            return;
+        }
+        listEl.innerHTML = items.map((article) => {
             const tags = article.tags
                 .map((tag) => '<span class="article-tag"># ' + esc(tag) + '</span>')
                 .join('');
@@ -54,7 +105,6 @@
                 '</div>' +
                 (tags ? '<div class="article-card-tags">' + tags + '</div>' : '') +
                 summary +
-                '<span class="article-card-more">阅读全文 →</span>' +
                 '</a>'
             );
         }).join('');
@@ -114,9 +164,22 @@
                 '<br><small>请通过本地服务器或线上地址（http / https）访问；直接双击打开 html 文件时浏览器不允许读取本地文件。</small></div>';
             return;
         }
+        renderFilter();
         renderList();
         route();
         window.addEventListener('hashchange', route);
+
+        if (filterEl) {
+            filterEl.addEventListener('click', (event) => {
+                const btn = event.target.closest('button[data-year]');
+                if (!btn) return;
+                const year = btn.dataset.year;
+                if (!year || year === activeYear) return;
+                activeYear = year;
+                renderFilter();
+                renderList();
+            });
+        }
     }
 
     init();

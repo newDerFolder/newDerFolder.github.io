@@ -24,12 +24,13 @@
 │   ├── milestone.html          # 个人里程碑
 │   ├── links.html              # 旧地址跳转页 → community.html
 │   └── about.html              # 关于我
-├── articles/                   # 文章内容目录：Markdown 文件 + 索引
-│   ├── index.json              # 文章文件名清单（新增文章时在这里登记）
-│   ├── welcome.md              # 欢迎来到我的文章小站
-│   ├── godot-notes.md          # 在 Godot 里做联机功能的一些小记
-│   ├── tower-of-duel-7-online.md   # 对决之塔7联机对战上线（原首页推广）
-│   └── subculture-revolution.md    # Subcultural Revolution · 亚文化革命（原首页推广）
+├── articles/                   # 文章内容目录：按年份分文件夹 + 索引
+│   ├── index.json              # 文章文件路径清单（相对 articles/，新增文章时在这里登记）
+│   └── 2026/                   # 2026 年的文章（按 front matter 的 date 年份归类）
+│       ├── welcome.md          # 欢迎来到我的文章小站
+│       ├── godot-notes.md      # 在 Godot 里做联机功能的一些小记
+│       ├── tower-of-duel-7-online.md   # 对决之塔7联机对战上线（原首页推广）
+│       └── subculture-revolution.md    # Subcultural Revolution · 亚文化革命（原首页推广）
 └── assets/
     ├── css/
     │   ├── base.css            # 全站公共样式：变量、<site-nav> 导航、footer 等
@@ -119,7 +120,8 @@ python -m http.server 8000
 
 文章页面是 `pages/articles.html`，它通过 `fetch()` 读取仓库根目录 `articles/` 文件夹里的 Markdown 文件并渲染：
 
-- `articles/index.json` 是文章清单（`{"articles": ["文件名.md", ...]}`，也支持直接写文件名数组）——静态网站无法列出目录内容，所以新增文章时需要在清单里登记文件名；
+- `articles/index.json` 是文章清单（`{"articles": ["2026/文件名.md", ...]}`，路径相对 `articles/`，也支持直接写路径数组）——静态网站无法列出目录内容，所以新增文章时需要在清单里登记；
+- 文章按 front matter 中 `date` 的年份放在 `articles/<年份>/` 文件夹下（目前全部在 `articles/2026/`），阅读页地址用文件名去掉 `.md` 作为 slug（如 `articles.html#welcome`），跨年份也不变；
 - 每个 `.md` 文件开头可写 front matter：
 
 ```markdown
@@ -133,9 +135,9 @@ summary: 列表页展示的一句话简介
 正文从这里开始……
 ```
 
-- 文章列表按 `date` 倒序排列；点击卡片进入阅读页（地址形如 `articles.html#文件名去掉.md`，也支持 `?post=slug`），「返回文章列表」按钮回到列表；
+- 文章列表按 `date` 倒序排列，列表上方可按年份筛选（「全部」+ 有文章的年份，带篇数）；点击卡片进入阅读页（地址形如 `articles.html#文件名去掉.md`，也支持 `?post=slug`），「返回文章列表」按钮回到列表；
 - 正文由 `assets/js/markdown.js`（无第三方依赖）渲染，支持标题、段落、粗体/斜体/删除线、行内代码、围栏代码块、引用、有序/无序列表、链接、图片、分隔线；渲染前会转义 HTML；正文里的相对链接（如 `community.html`）相对于 `pages/articles.html` 解析；
-- 新增文章两步：在 `articles/` 下新建 `.md` 文件 → 把文件名加入 `articles/index.json`；
+- 新增文章两步：在对应年份文件夹（没有就新建 `articles/<年份>/`）下新建 `.md` 文件 → 把相对路径（如 `2026/new-post.md`）加入 `articles/index.json`；
 - 首页 `index.html` 的「📝 最近文章」区域会自动展示按 `date` 倒序的最新 **3 篇**文章（`assets/js/home-articles.js`，读取逻辑复用 `articles-data.js`，`MAX_ARTICLES` 可改数量），卡片跳到 `pages/articles.html#<slug>`，右上角「查看全部文章 →」进入文章列表页；
 - 读取 Markdown 用的是 `fetch()`，需要通过本地服务器或线上地址（http / https）访问，直接双击打开 html 文件会提示加载失败。
 

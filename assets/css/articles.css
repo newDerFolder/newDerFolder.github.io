@@ -64,6 +64,86 @@ h1, h2, h3, h4, h5, h6 {
     border-radius: 6px;
 }
 
+/* ===== 年份筛选 ===== */
+
+.article-year-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.article-year-filter[hidden] {
+    display: none;
+}
+
+.article-year-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: var(--site-surface);
+    border: 2px solid var(--site-border);
+    color: var(--site-text);
+    font-family: var(--site-font);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: normal;
+    text-transform: none;
+    box-shadow: 0 2px 8px rgba(214, 160, 20, 0.08);
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.article-year-btn:hover,
+.article-year-btn:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--site-yellow);
+    background: var(--site-yellow-tint);
+    color: var(--site-heading);
+    box-shadow: 0 4px 12px rgba(214, 160, 20, 0.16);
+}
+
+.article-year-btn.active {
+    background: var(--site-yellow-strong);
+    border-color: var(--site-yellow-strong);
+    color: var(--site-heading);
+    box-shadow: 0 4px 12px rgba(214, 160, 20, 0.24);
+}
+
+.article-year-btn.active:hover,
+.article-year-btn.active:focus-visible {
+    background: var(--site-yellow);
+    border-color: var(--site-yellow);
+    transform: translateY(-2px);
+}
+
+.article-year-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--site-yellow-soft);
+    color: #7a5c10;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.article-year-btn.active .article-year-count {
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--site-heading);
+}
+
 /* ===== 文章列表卡片 ===== */
 
 .article-list {
@@ -143,27 +223,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .article-card-summary {
-    margin: 0 0 14px;
+    margin: 0;
     color: var(--site-text);
     line-height: 1.75;
 }
 
-.article-card-more {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 7px 18px;
-    border-radius: 999px;
-    background: var(--site-yellow-strong);
-    color: var(--site-heading);
-    font-size: 0.86rem;
-    font-weight: 700;
-    box-shadow: 0 4px 10px rgba(214, 160, 20, 0.2);
-    transition: background 0.2s ease;
-}
-
-.article-card:hover .article-card-more {
-    background: var(--site-yellow);
+.article-card > :last-child {
+    margin-bottom: 0;
 }
 
 /* ===== 文章阅读 ===== */
@@ -368,7 +434,7 @@ h1, h2, h3, h4, h5, h6 {
 @media (prefers-reduced-motion: reduce) {
     .article-card,
     .article-back,
-    .article-card-more {
+    .article-year-btn {
         transition: none;
     }
 }
