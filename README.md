@@ -19,15 +19,15 @@
 │   ├── game.html               # 游戏作品集（使用 <game-card> 组件）
 │   ├── software.html           # 软件下载（施工中）
 │   ├── tools.html              # 开发工具下载
-│   ├── community.html          # 交流群 / 社区
+│   ├── community.html          # 交流群与友站（Q 群 + 社交平台 / 友站链接）
 │   ├── milestone.html          # 个人里程碑
-│   ├── links.html              # 友站与社交链接
+│   ├── links.html              # 旧地址跳转页 → community.html
 │   └── about.html              # 关于我
 └── assets/
     ├── css/
     │   ├── base.css            # 全站公共样式：变量、<site-nav> 导航、footer 等
     │   ├── home.css  about.css  game.css  software.css
-    │   ├── tools.css  community.css  milestone.css  links.css
+    │   ├── tools.css  community.css  milestone.css
     │   └── game-card.css       # <game-card> 组件样式
     ├── js/
     │   ├── site.js             # 全站导航组件 <site-nav>
@@ -183,6 +183,6 @@ const NAV_ITEMS = [
 | `/scene/page/community.html` | `/pages/community.html` |
 | `/scene/page/milestone.html` | `/pages/milestone.html` |
 | `/scene/page/about.html` | `/pages/about.html` |
-| `/scene/page/links.html` | `/pages/links.html` |
+| `/scene/page/links.html` | `/pages/links.html`（旧页自动跳转到 `/pages/community.html`） |
 | `/js/GameCard.js` | `/assets/js/game-card.js` |
 | `/image/*.png`、`/image/*.jpg` | `/assets/images/{games,avatars,backgrounds}/*.{png,jpg}` |

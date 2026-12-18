@@ -8,10 +8,9 @@ const NAV_ITEMS = [
     { page: 'game',      href: 'game.html',      label: '🎮 游戏下载' },
     { page: 'software',  href: 'software.html',  label: '📦 软件下载' },
     { page: 'tools',     href: 'tools.html',     label: '🛠️ 开发工具下载' },
-    { page: 'community', href: 'community.html', label: '💬 加入交流群或社区' },
+    { page: 'community', href: 'community.html', label: '💬 交流群与友站' },
     { page: 'milestone', href: 'milestone.html', label: '🏆 里程碑' },
     { page: 'about',     href: 'about.html',     label: '👤 关于我' },
-    { page: 'links',     href: 'links.html',     label: '🔗 链接友站' },
 ];
 
 class SiteNav extends HTMLElement {
