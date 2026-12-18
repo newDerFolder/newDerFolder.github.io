@@ -20,7 +20,7 @@
 │   ├── software.html           # 软件下载（施工中）
 │   ├── tools.html              # 开发工具下载
 │   ├── articles.html           # 文章列表与阅读（读取 articles/ 下的 Markdown）
-│   ├── community.html          # 交流群与友站（Q 群 + 社交平台 / 友站链接）
+│   ├── community.html          # 交流群与友站（Q 群 + 工作室官网同排 + 社交平台链接）
 │   ├── milestone.html          # 个人里程碑
 │   ├── links.html              # 旧地址跳转页 → community.html
 │   └── about.html              # 关于我

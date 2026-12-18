@@ -1,7 +1,11 @@
 /* community.html —— 交流群与友站 */
 
-h1, h2 {
+h1, h2, h3 {
     color: var(--site-heading);
+}
+
+p, li {
+    color: var(--site-text);
 }
 
 /* ===== 页头横幅 ===== */
@@ -31,57 +35,173 @@ h1, h2 {
     font-size: 1.02rem;
 }
 
-/* ===== 交流群卡片 ===== */
+/* ===== 主卡片行：交流群 + 工作室官网 ===== */
 
-p, li {
-    color: var(--site-text);
-}
-
-.community-card {
-    background: var(--site-surface);
-    border-radius: 26px;
-    padding: 30px 28px;
+.feature-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
     margin-top: 22px;
-    box-shadow: var(--site-shadow);
-    border: 2px solid var(--site-border);
-    text-align: center;
+    align-items: stretch;
 }
 
-.community-card .icon {
+.feature-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 26px 24px;
+    background: var(--site-surface);
+    border: 2px solid var(--site-border);
+    border-radius: 26px;
+    box-shadow: var(--site-shadow);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+/* 顶部黄色装饰条 */
+.feature-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--site-yellow-strong), var(--site-yellow));
+}
+
+.studio-card {
+    text-decoration: none;
+    color: inherit;
+    background: linear-gradient(180deg, #ffffff 0%, #fffdf3 100%);
+}
+
+.studio-card:hover,
+.studio-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--site-yellow);
+    background: linear-gradient(180deg, #ffffff 0%, #fff7d6 100%);
+    box-shadow: var(--site-shadow-hover);
+    color: inherit;
+}
+
+.feature-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.feature-card .icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 72px;
-    height: 72px;
-    font-size: 2.4rem;
-    margin-bottom: 12px;
+    flex: none;
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
     background: var(--site-yellow-soft);
     border: 2px solid var(--site-border);
     border-radius: 50%;
+    transition: transform 0.2s ease;
 }
 
-.community-card .btn-group {
+.studio-card:hover .icon {
+    transform: rotate(-8deg) scale(1.06);
+}
+
+.feature-heading {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    justify-content: center;
-    margin-top: 18px;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
 }
 
-.community-card .btn-group a {
-    min-width: 160px;
+.feature-tag {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 2px 10px;
     border-radius: 999px;
-    padding: 12px 22px;
+    background: var(--site-yellow-tint);
+    border: 1px solid var(--site-border);
+    color: #7a5c10;
+    font-size: 0.74rem;
     font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.feature-heading h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.3;
+    color: var(--site-heading);
+}
+
+.feature-lead {
+    margin: 0 0 12px;
+    color: var(--site-text);
+    line-height: 1.7;
+}
+
+.group-number {
+    display: inline-block;
+    padding: 1px 10px;
+    border-radius: 8px;
+    background: var(--site-yellow-soft);
+    border: 1px dashed var(--site-yellow-strong);
+    color: #6b4f0a;
+    font-size: 1.05em;
+    letter-spacing: 0.04em;
+}
+
+.feature-card .rule-list {
+    text-align: left;
+    max-width: none;
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+}
+
+.feature-card .rule-list li {
+    margin-bottom: 8px;
+    list-style: none;
+    line-height: 1.65;
+}
+
+.feature-card .rule-list li:last-child {
+    margin-bottom: 0;
+}
+
+.feature-actions {
+    display: flex;
+    margin-top: auto;
+}
+
+.feature-card .feature-actions a[role="button"],
+.feature-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 11px 22px;
+    border-radius: 999px;
     background: var(--site-yellow-strong);
-    color: var(--site-heading) !important;
     border: 2px solid var(--site-yellow-strong);
+    color: var(--site-heading) !important;
+    font-family: var(--site-font);
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.4;
     text-decoration: none;
     box-shadow: 0 6px 16px rgba(214, 160, 20, 0.24);
-    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
 }
 
-.community-card .btn-group a:hover {
+.feature-card .feature-actions a[role="button"]:hover,
+.feature-card .feature-actions a[role="button"]:focus-visible,
+.studio-card:hover .feature-button,
+.studio-card:focus-visible .feature-button {
     background: var(--site-yellow);
     border-color: var(--site-yellow);
     color: var(--site-heading) !important;
@@ -89,21 +209,15 @@ p, li {
     box-shadow: 0 10px 20px rgba(214, 160, 20, 0.3);
 }
 
-.rule-list {
-    text-align: left;
-    max-width: 520px;
-    margin: 0 auto;
-    padding-left: 22px;
-    font-size: 0.95rem;
-}
+/* ===== 群内小提醒 ===== */
 
-.community-card > .rule-list {
-    margin-top: 14px;
-}
-
-.rule-list li {
-    margin-bottom: 10px;
-    line-height: 1.65;
+.community-card {
+    background: var(--site-surface);
+    border-radius: 26px;
+    padding: 26px 26px;
+    margin-top: 22px;
+    box-shadow: var(--site-shadow);
+    border: 2px solid var(--site-border);
 }
 
 .notice-card {
@@ -111,39 +225,101 @@ p, li {
     border-style: dashed;
 }
 
-/* ===== 友站 / 社交平台 ===== */
+.notice-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.notice-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    font-size: 1.3rem;
+    background: var(--site-surface);
+    border: 2px solid var(--site-border);
+    border-radius: 50%;
+}
+
+.notice-head h2 {
+    margin: 0;
+    font-size: 1.45rem;
+    color: var(--site-heading);
+}
+
+.rule-list {
+    padding-left: 22px;
+    font-size: 0.95rem;
+}
+
+.rule-list li {
+    margin-bottom: 10px;
+    line-height: 1.65;
+}
+
+.notice-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.notice-list li {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--site-border);
+    line-height: 1.6;
+    font-size: 0.93rem;
+}
+
+.notice-list li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+/* ===== 社交平台 ===== */
 
 .link-section {
-    margin-top: 28px;
+    margin-top: 22px;
     background: var(--site-surface);
     border: 2px solid var(--site-border);
     border-radius: 26px;
-    padding: 26px 26px 20px;
+    padding: 26px 26px 24px;
     box-shadow: var(--site-shadow);
 }
 
-.link-section h2 {
-    margin: 0 0 16px;
+.section-head {
+    margin-bottom: 18px;
+}
+
+.section-head h2 {
+    margin: 0 0 8px;
     font-size: 1.5rem;
     color: var(--site-heading);
 }
 
-.link-section > p {
-    margin: 0 0 20px;
+.section-head p {
+    margin: 0;
     color: var(--site-text);
 }
 
 .link-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
 }
 
 .link-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    min-height: 150px;
     padding: 20px 18px;
     border-radius: 22px;
     background: linear-gradient(180deg, #ffffff 0%, #fffdf3 100%);
@@ -154,12 +330,38 @@ p, li {
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-.link-card:hover {
+.link-card:hover,
+.link-card:focus-visible {
     transform: translateY(-4px);
     border-color: var(--site-yellow);
     background: linear-gradient(180deg, #ffffff 0%, #fff7d6 100%);
     box-shadow: var(--site-shadow-hover);
     color: inherit;
+}
+
+.link-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.link-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-size: 1.35rem;
+    background: var(--site-yellow-soft);
+    border: 2px solid var(--site-border);
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+.link-card:hover .link-icon {
+    transform: rotate(-8deg) scale(1.06);
 }
 
 .link-card .tag {
@@ -177,20 +379,20 @@ p, li {
 }
 
 .link-card h3 {
-    margin: 12px 0 8px;
+    margin: 0 0 8px;
     font-size: 1.25rem;
     color: var(--site-heading);
 }
 
 .link-card p {
-    margin: 0;
+    margin: 0 0 16px;
     color: #6b5d40;
     line-height: 1.65;
     font-size: 0.95rem;
 }
 
 .link-card .action {
-    margin-top: 16px;
+    margin-top: auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -205,25 +407,58 @@ p, li {
     transition: background 0.2s ease;
 }
 
-.link-card:hover .action {
+.link-card:hover .action,
+.link-card:focus-visible .action {
     background: var(--site-yellow);
+}
+
+/* ===== 响应式 ===== */
+
+@media (max-width: 900px) {
+    .link-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .feature-row {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 680px) {
     .page-header {
         padding: 22px 18px;
     }
+    .feature-card {
+        padding: 24px 18px 20px;
+    }
+    .feature-heading h2 {
+        font-size: 1.3rem;
+    }
     .community-card {
-        padding: 24px 18px;
+        padding: 22px 18px;
+    }
+    .notice-list {
+        grid-template-columns: 1fr;
+    }
+    .notice-list li:last-child:nth-child(odd) {
+        grid-column: auto;
     }
     .link-section {
         padding: 20px 16px 16px;
     }
+    .link-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .feature-card,
+    .feature-card .icon,
     .link-card,
-    .community-card .btn-group a,
+    .link-icon,
+    .feature-card .feature-actions a[role="button"],
     .link-card .action {
         transition: none;
     }

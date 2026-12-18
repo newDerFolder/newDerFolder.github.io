@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="../assets/css/about.css">
     <!-- 全站导航组件 -->
     <script src="../assets/js/site.js" defer></script>
-    <!-- 本页脚本：技能卡片滚动显现 -->
+    <!-- 本页脚本：卡片滚动显现 -->
     <script src="../assets/js/about.js" defer></script>
 </head>
 <body data-page="about">
@@ -28,8 +28,22 @@
         <div class="background-panel"></div>
         <div class="background-overlay"></div>
 
-        <div class="content-shell">
-            <section class="about-card">
+        <!-- 首屏：只有半透明格言 + 「往下滑」提示 + 动态箭头 -->
+        <section class="scroll-hero" aria-label="向下滚动提示">
+            <p class="hero-motto">每一个文件夹里都藏着一个世界</p>
+            <a class="scroll-hint" href="#aboutCards">
+                <span class="scroll-text">往下滑</span>
+                <span class="scroll-arrow" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+            </a>
+        </section>
+
+        <!-- 滚动后显现：两张卡片并排一行 -->
+        <section class="content-shell" id="aboutCards" aria-label="关于我">
+            <article class="about-card">
                 <div class="profile-top">
                     <div class="avatar">
                         <img src="../assets/images/avatars/ts-avatar.jpg" alt="头像">
@@ -45,12 +59,11 @@
                             <span class="tag">苦役竞赛生</span>
                         </div>
                         <a href="../index.html" class="home-link">去首页看看</a>
-                        <small>下滑查看更多信息</small>
                     </div>
                 </div>
-            </section>
+            </article>
 
-            <section class="detail-card" id="techCard">
+            <article class="detail-card" id="techCard">
                 <p class="detail-header">我的领域</p>
                 <div class="skill-groups">
                     <div class="skill-group">
@@ -60,7 +73,6 @@
                             <span class="skill-pill">GDScript</span>
                             <span class="skill-pill">插件开发</span>
                             <span class="skill-pill">框架开发</span>
-
                         </div>
                     </div>
 
@@ -92,8 +104,8 @@
                         </div>
                     </div>
                 </div>
-            </section>
-        </div>
+            </article>
+        </section>
     </main>
 </body>
 </html>

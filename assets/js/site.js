@@ -7,9 +7,8 @@
 const NAV_ITEMS = [
     { page: 'home',      href: 'index.html',     label: '🏠 首页' },
     { page: 'articles',  href: 'articles.html',  label: '📝 文章' },
-    { page: 'game',      href: 'game.html',      label: '🎮 游戏下载' },
-    { page: 'software',  href: 'software.html',  label: '📦 软件下载' },
-    { page: 'tools',     href: 'tools.html',     label: '🛠️ 开发工具' },
+    { page: 'game',      href: 'game.html',      label: '🎮 作品集' },
+    { page: 'tools',     href: 'tools.html',     label: '🛠️ 技术栈' },
     { page: 'community', href: 'community.html', label: '💬 友链' },
     { page: 'milestone', href: 'milestone.html', label: '🏆 里程碑' },
     { page: 'about',     href: 'about.html',     label: '👤 关于我' },
