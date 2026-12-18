@@ -1,71 +1,90 @@
 /* tools.html —— 开发工具下载 */
 
-body {
-    background: linear-gradient(180deg, #f4f7fb 0%, #ffffff 100%);
-    color: #222;
-}
-
 .hero {
-    padding: 24px;
-    margin: 24px 0 12px;
-    border-radius: 20px;
-    background: linear-gradient(135deg, #20262f 0%, #2d3d54 100%);
-    color: #f8fbff;
-    box-shadow: 0 18px 40px rgba(24, 39, 70, 0.12);
+    padding: 28px 30px;
+    margin: 10px 0 12px;
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 90% 18%, rgba(255, 255, 255, 0.6) 0 70px, transparent 71px),
+        linear-gradient(135deg, #fff3c4 0%, #ffd84d 100%);
+    color: var(--site-heading);
+    border: 2px solid var(--site-border);
+    box-shadow: 0 16px 36px rgba(214, 160, 20, 0.2);
 }
 
 .hero h1 {
-    margin-top: 0;
-    font-size: 2.4rem;
+    margin: 0 0 10px;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    color: var(--site-heading);
 }
 
 .hero p {
     margin: 12px 0 0;
-    color: #d8e6ff;
+    color: #6b5a34;
 }
 
 .hero a {
-    display: inline-block;
-    margin-top: 14px;
-    background: rgba(255, 255, 255, 0.12);
-    color: #f8fbff;
-    padding: 10px 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 16px;
+    background: var(--site-surface);
+    color: var(--site-heading);
+    padding: 10px 22px;
     border-radius: 999px;
+    font-weight: 700;
     text-decoration: none;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border: 2px solid #ffffff;
+    box-shadow: 0 8px 18px rgba(180, 130, 10, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero a:hover {
+    transform: translateY(-2px);
+    color: var(--site-heading);
+    box-shadow: 0 12px 24px rgba(180, 130, 10, 0.28);
 }
 
 .tool-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 18px;
+    gap: 20px;
     margin-top: 24px;
 }
 
 article {
-    background: #ffffff;
-    border-radius: 20px;
+    margin: 0;
+    background: var(--site-surface);
+    border-radius: 24px;
     padding: 24px;
-    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.06);
-    border: 1px solid rgba(18, 35, 68, 0.06);
+    box-shadow: var(--site-shadow);
+    border: 2px solid var(--site-border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+article:hover {
+    transform: translateY(-4px);
+    border-color: var(--site-yellow);
+    box-shadow: var(--site-shadow-hover);
 }
 
 article h2 {
     margin-top: 0;
     margin-bottom: 10px;
-    font-size: 1.3rem;
+    font-size: 1.4rem;
+    color: var(--site-heading);
 }
 
 article p {
     margin: 0 0 14px;
-    color: #4b5869;
-    line-height: 1.7;
+    color: var(--site-text);
+    line-height: 1.75;
 }
 
 article ul {
     margin: 0;
-    padding-left: 1.2rem;
-    color: #4b5869;
+    padding-left: 1.3rem;
+    color: #6b5d40;
 }
 
 article ul li {
@@ -74,14 +93,23 @@ article ul li {
 
 article ul li::marker {
     content: "✨";
-    color: #3f8cff;
 }
 
 @media (max-width: 640px) {
+    .hero {
+        padding: 22px 20px;
+    }
     .hero h1 {
-        font-size: 2rem;
+        font-size: 1.8rem;
     }
     article {
         padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    article,
+    .hero a {
+        transition: none;
     }
 }

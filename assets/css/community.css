@@ -1,28 +1,38 @@
 /* community.html —— 加入交流群 */
 
-body {
-    background: #f8f9fb;
-    color: #111827;
+h1, h2 {
+    color: var(--site-heading);
 }
 
-h1, h2, p, li {
-    color: #111827;
+h1 {
+    margin-bottom: 14px;
+}
+
+p, li {
+    color: var(--site-text);
 }
 
 .community-card {
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 28px;
-    margin-top: 20px;
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
-    border: 1px solid rgba(226, 232, 240, 0.9);
+    background: var(--site-surface);
+    border-radius: 26px;
+    padding: 30px 28px;
+    margin-top: 22px;
+    box-shadow: var(--site-shadow);
+    border: 2px solid var(--site-border);
     text-align: center;
 }
 
 .community-card .icon {
-    font-size: 3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    font-size: 2.4rem;
     margin-bottom: 12px;
-    color: #4a5568;
+    background: var(--site-yellow-soft);
+    border: 2px solid var(--site-border);
+    border-radius: 50%;
 }
 
 .community-card .btn-group {
@@ -30,37 +40,50 @@ h1, h2, p, li {
     flex-wrap: wrap;
     gap: 12px;
     justify-content: center;
-    margin-top: 16px;
+    margin-top: 18px;
 }
 
 .community-card .btn-group a {
-    min-width: 140px;
+    min-width: 160px;
     border-radius: 999px;
-    padding: 10px 18px;
-    color: #1a1a2e;
-    background: #f1f5f9;
-    border: 1px solid rgba(148, 163, 184, 0.5);
+    padding: 12px 22px;
+    font-weight: 700;
+    background: var(--site-yellow-strong);
+    color: var(--site-heading) !important;
+    border: 2px solid var(--site-yellow-strong);
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(214, 160, 20, 0.24);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
 
 .community-card .btn-group a:hover {
-    background: #e2e8f0;
+    background: var(--site-yellow);
+    border-color: var(--site-yellow);
+    color: var(--site-heading) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(214, 160, 20, 0.3);
 }
 
 .rule-list {
     text-align: left;
     max-width: 520px;
     margin: 0 auto;
-    padding-left: 20px;
-    color: #27303f;
+    padding-left: 22px;
     font-size: 0.95rem;
 }
 
 .rule-list li {
     margin-bottom: 10px;
-    line-height: 1.6;
+    line-height: 1.65;
 }
 
 .notice-card {
-    background: #f8fafc;
-    border-color: rgba(148, 163, 184, 0.4);
+    background: linear-gradient(180deg, #fffdf3 0%, #fff9e0 100%);
+    border-style: dashed;
+}
+
+@media (max-width: 600px) {
+    .community-card {
+        padding: 24px 18px;
+    }
 }

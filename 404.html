@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>页面不存在 - 我的作品集</title>
-    <meta name="theme-color" content="#f8f9fb">
+    <meta name="theme-color" content="#fffdf6">
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/nunito@5/index.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zcool-kuaile@5/400.css">
     <script>
         // 旧版页面地址 /scene/page/<name>.html → 新地址 /pages/<name>.html
         (function () {
@@ -25,9 +27,11 @@
     </script>
     <style>
         body {
-            background: #f8f9fb;
-            color: #1a1a2e;
-            font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+            background-color: #fffdf6;
+            background-image: radial-gradient(rgba(255, 201, 60, 0.3) 1.5px, transparent 1.6px);
+            background-size: 28px 28px;
+            color: #4a3f2a;
+            font-family: "Nunito Variable", "Nunito", "PingFang SC", "Microsoft YaHei", "微软雅黑", system-ui, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -38,11 +42,11 @@
         }
         .card {
             background: #ffffff;
-            border: 1px solid rgba(226, 232, 240, 0.9);
-            border-radius: 18px;
-            padding: 32px 28px;
+            border: 2px solid #ffe9a6;
+            border-radius: 28px;
+            padding: 34px 28px;
             max-width: 460px;
-            box-shadow: 0 16px 35px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 16px 36px rgba(214, 160, 20, 0.18);
             text-align: center;
         }
         .card .icon {
@@ -51,31 +55,38 @@
         }
         .card h1 {
             margin: 0 0 12px;
-            font-size: 1.5rem;
-            color: #111827;
+            font-size: 1.6rem;
+            font-family: "ZCOOL KuaiLe", "Nunito Variable", "PingFang SC", "Microsoft YaHei", sans-serif;
+            font-weight: 400;
+            color: #3f3320;
         }
         .card p {
             margin: 0 0 12px;
-            color: #475569;
-            line-height: 1.6;
+            color: #4a3f2a;
+            line-height: 1.7;
         }
         .card a.home-btn {
             display: inline-block;
             margin-top: 8px;
-            background: #1a1a2e;
-            color: #ffffff;
+            background: #ffc93c;
+            color: #3f3320;
             text-decoration: none;
             padding: 10px 28px;
             border-radius: 999px;
-            font-weight: 600;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(214, 160, 20, 0.24);
+        }
+        .card a.home-btn:hover {
+            background: #ffd84d;
         }
         .card .hint {
             margin-top: 18px;
             font-size: 0.88rem;
-            color: #64748b;
+            color: #7d6d4f;
         }
         .card code {
-            background: #f1f5f9;
+            background: #fff3c4;
+            color: #6b4f0a;
             padding: 1px 6px;
             border-radius: 6px;
             font-size: 0.85em;
@@ -84,7 +95,7 @@
 </head>
 <body>
     <div class="card">
-        <div class="icon">😵</div>
+        <div class="icon">🐤</div>
         <h1>页面不存在或已移动</h1>
         <p>你访问的页面可能已被删除、重命名，或者暂时不可用。</p>
         <p><a href="/pages/home.html" class="home-btn">返回首页</a></p>

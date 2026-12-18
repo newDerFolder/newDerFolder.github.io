@@ -1,18 +1,136 @@
 /* ============================================================
-   base.css —— 全站公共样式
-   加载顺序：Pico CDN → base.css → 各页面 CSS
-   各页面只覆盖自己需要的 body 背景/文字颜色等规则。
+   base.css —— 全站公共样式（白 + 黄 可爱风主题）
+   加载顺序：字体 CDN → Pico CDN → base.css → 各页面 CSS
+   设计变量集中在 :root，各页面只覆盖自己需要的布局细节。
    ============================================================ */
 
 :root {
-    --site-text: #1a1a2e;
-    --site-text-strong: #111827;
-    --site-muted: #6c757d;
-    --site-bg: #f8f9fb;
+    /* 颜色 */
+    --site-bg: #fffdf6;
     --site-surface: #ffffff;
-    --site-border: rgba(226, 232, 240, 0.9);
-    --site-accent: #1d4ed8;
-    --site-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    --site-yellow: #ffd84d;
+    --site-yellow-strong: #ffc93c;
+    --site-yellow-soft: #fff3c4;
+    --site-yellow-tint: #fff9e0;
+    --site-border: #ffe9a6;
+    --site-text: #4a3f2a;
+    --site-heading: #3f3320;
+    --site-muted: #7d6d4f;
+    --site-link: #a06b00;
+    --site-link-hover: #7c5200;
+    /* 圆角 / 阴影 / 字体 */
+    --site-radius-lg: 26px;
+    --site-radius-md: 18px;
+    --site-radius-pill: 999px;
+    --site-shadow: 0 10px 28px rgba(214, 160, 20, 0.14);
+    --site-shadow-hover: 0 16px 36px rgba(214, 160, 20, 0.22);
+    --site-font: "Nunito Variable", "Nunito", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", system-ui, sans-serif;
+    --site-font-display: "ZCOOL KuaiLe", "Nunito Variable", "PingFang SC", "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+
+/* 覆盖 Pico 默认配色（Pico 的选择器是 :root:not([data-theme=dark])，同选择器 + 后加载即可覆盖） */
+:root:not([data-theme="dark"]) {
+    --background-color: #fffdf6;
+    --color: #4a3f2a;
+    --h1-color: #3f3320;
+    --h2-color: #3f3320;
+    --h3-color: #3f3320;
+    --h4-color: #3f3320;
+    --h5-color: #3f3320;
+    --h6-color: #3f3320;
+    --muted-color: #7d6d4f;
+    --muted-border-color: #ffe9a6;
+    --primary: #ffc93c;
+    --primary-hover: #ffb81c;
+    --primary-focus: rgba(255, 201, 60, 0.35);
+    --primary-inverse: #3f3320;
+    --secondary: #8a6200;
+    --secondary-hover: #6b4c00;
+    --secondary-focus: rgba(255, 201, 60, 0.35);
+    --secondary-inverse: #fffdf6;
+    --contrast: #3f3320;
+    --contrast-hover: #2c2415;
+    --contrast-focus: rgba(255, 201, 60, 0.35);
+    --contrast-inverse: #fffdf6;
+    --mark-background-color: #fff3c4;
+    --mark-color: #3f3320;
+    --card-background-color: #ffffff;
+    --card-border-color: #ffe9a6;
+    --card-box-shadow: 0 10px 28px rgba(214, 160, 20, 0.14);
+    --border-radius: 14px;
+    --form-element-border-radius: 14px;
+    --outline: 0.2rem solid rgba(255, 201, 60, 0.5);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--site-bg);
+    background-image: radial-gradient(rgba(255, 201, 60, 0.3) 1.5px, transparent 1.6px);
+    background-size: 28px 28px;
+    color: var(--site-text);
+    font-family: var(--site-font);
+}
+
+/* 标题统一使用圆润的「站酷快乐体」 */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--site-font-display);
+    font-weight: 400;
+    color: var(--site-heading);
+    letter-spacing: 0.02em;
+}
+
+/* 正文链接（:where 零特异性，方便卡片类名覆盖颜色） */
+a:where(:not([role="button"])) {
+    color: var(--site-link);
+    text-decoration-color: rgba(255, 193, 60, 0.85);
+    text-underline-offset: 0.25em;
+}
+a:where(:not([role="button"]):hover) {
+    color: var(--site-link-hover);
+}
+
+::selection {
+    background: var(--site-yellow-soft);
+    color: var(--site-heading);
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+    outline: 3px solid rgba(255, 193, 60, 0.65);
+    outline-offset: 2px;
+}
+
+/* ===== 通用按钮（<a role="button">） ===== */
+a[role="button"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0.62rem 1.3rem;
+    background: var(--site-yellow-strong);
+    border: 2px solid var(--site-yellow-strong);
+    border-radius: var(--site-radius-pill);
+    color: var(--site-heading) !important;
+    font-family: var(--site-font);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(214, 160, 20, 0.24);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+a[role="button"]:hover,
+a[role="button"]:focus-visible {
+    background: var(--site-yellow);
+    border-color: var(--site-yellow);
+    color: var(--site-heading) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(214, 160, 20, 0.3);
 }
 
 /* ===== 站点导航栏（由 assets/js/site.js 的 <site-nav> 渲染） ===== */
@@ -20,16 +138,18 @@ site-nav {
     display: block;
     position: sticky;
     top: 0;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(230, 230, 230, 0.9);
     z-index: 999;
     padding: 10px 0;
+    background: rgba(255, 253, 246, 0.92);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 2px solid var(--site-border);
+    box-shadow: 0 4px 18px rgba(214, 160, 20, 0.06);
 }
 
 /* 脚本加载前先预留导航高度，避免布局跳动 */
 site-nav:not(:defined) {
-    min-height: 59px;
+    min-height: 62px;
 }
 
 site-nav ul {
@@ -37,7 +157,7 @@ site-nav ul {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px 10px;
+    gap: 8px;
     margin: 0 auto;
     padding: 0 18px;
     max-width: 1200px;
@@ -49,31 +169,57 @@ site-nav ul li {
     padding: 0;
 }
 
-site-nav a {
+/* 选择器带上 [role="button"] 以压过 Pico 的 [role=button] 默认样式 */
+site-nav a[role="button"] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 38px;
+    margin: 0;
+    padding: 6px 12px;
     white-space: nowrap;
-    color: #1a1a2e !important;
+    background: var(--site-surface);
+    border: 2px solid var(--site-border);
+    border-radius: var(--site-radius-pill);
+    color: var(--site-text) !important;
+    font-family: var(--site-font);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(214, 160, 20, 0.08);
+    transform: none;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+site-nav a[role="button"]:hover,
+site-nav a[role="button"]:focus-visible {
+    background: var(--site-yellow-tint);
+    border-color: var(--site-yellow-strong);
+    color: var(--site-heading) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(214, 160, 20, 0.16);
 }
 
 /* 当前所在页面高亮 */
-site-nav a[aria-current="page"],
-site-nav a[aria-current="page"]:hover,
-site-nav a[aria-current="page"]:focus-visible {
-    background: #1a1a2e;
-    border-color: #1a1a2e;
-    color: #ffffff !important;
+site-nav a[role="button"][aria-current="page"],
+site-nav a[role="button"][aria-current="page"]:hover,
+site-nav a[role="button"][aria-current="page"]:focus-visible {
+    background: var(--site-yellow);
+    border-color: var(--site-yellow-strong);
+    color: var(--site-heading) !important;
+    transform: none;
+    box-shadow: 0 4px 12px rgba(214, 160, 20, 0.28);
 }
 
 /* ===== 页面主体与页脚 ===== */
 main.container {
-    padding-bottom: 40px;
+    padding-top: 20px;
+    padding-bottom: 48px;
 }
 
 footer {
-    margin-top: 40px;
+    margin-top: 44px;
     text-align: center;
     color: var(--site-muted);
 }
@@ -84,11 +230,23 @@ footer {
         padding: 6px 0;
     }
     site-nav ul {
-        gap: 4px 8px;
+        gap: 6px 8px;
         padding: 0 10px;
     }
-    site-nav a {
+    site-nav a[role="button"] {
+        min-height: 34px;
         font-size: 0.78rem;
-        padding: 6px 10px !important;
+        padding: 5px 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    a,
+    a[role="button"],
+    site-nav a[role="button"] {
+        transition: none !important;
     }
 }

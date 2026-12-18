@@ -41,8 +41,10 @@
         └── games/              # 游戏截图 / 宣传图
 ```
 
-站点基础样式依赖 CDN 上的 [Pico.css](https://picocss.com/)（v1），
-加载顺序为：Pico CDN → `base.css` → 本页 CSS → `defer` 脚本。
+站点采用「白 + 黄」可爱风主题（设计变量集中在 `assets/css/base.css` 的 `:root` 中）。
+基础样式依赖 CDN 上的 [Pico.css](https://picocss.com/)（v1），字体通过 jsDelivr 上的
+Fontsource 加载（正文 Nunito，标题站酷快乐体），离线时自动回退到系统字体。
+加载顺序为：字体 CDN → Pico CDN → `base.css` → 本页 CSS → `defer` 脚本。
 
 ## 本地预览
 
@@ -69,8 +71,11 @@ python -m http.server 8000
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>页面标题</title>
     <meta name="description" content="页面简介">
-    <meta name="theme-color" content="#f8f9fb">
+    <meta name="theme-color" content="#fffdf6">
     <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <!-- 字体：Nunito（正文） + 站酷快乐体（标题） -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/nunito@5/index.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zcool-kuaile@5/400.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
     <link rel="stylesheet" href="../assets/css/base.css">
     <link rel="stylesheet" href="../assets/css/<页面>.css">

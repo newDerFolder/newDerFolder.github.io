@@ -1,39 +1,41 @@
 /* game.html —— 游戏作品集页面样式（<game-card> 组件样式见 game-card.css） */
 
-body {
-    background: #f8f9fb;
-    color: #111827;
-}
-
-main.container {
-    padding: 24px 0 40px;
-}
-
 h1 {
-    color: #111827;
     margin-top: 0;
-}
-
-p {
-    color: #334155;
+    color: var(--site-heading);
 }
 
 .overview {
-    background: #ffffff;
-    border: 1px solid rgba(226, 232, 240, 0.8);
-    border-radius: 18px;
-    padding: 22px 24px;
-    box-shadow: 0 15px 30px rgba(15, 23, 42, 0.05);
-    margin-bottom: 24px;
+    background: linear-gradient(180deg, #fffdf3 0%, #ffffff 100%);
+    border: 2px solid var(--site-border);
+    border-radius: 24px;
+    padding: 22px 26px;
+    box-shadow: var(--site-shadow);
+    margin-bottom: 26px;
+}
+
+.overview p {
+    color: var(--site-text);
+}
+
+.overview h1 {
+    margin-bottom: 12px;
+}
+
+.overview p:last-child {
+    margin-bottom: 0;
 }
 
 .overview a {
-    color: #1d4ed8;
+    color: var(--site-link);
+    font-weight: 700;
     text-decoration: none;
+    border-bottom: 2px dashed var(--site-yellow-strong);
 }
 
 .overview a:hover {
-    text-decoration: underline;
+    color: var(--site-link-hover);
+    border-bottom-style: solid;
 }
 
 @media (max-width: 600px) {

@@ -5,24 +5,33 @@
     display: flex;
     gap: 20px;
     align-items: flex-start;
-    margin-bottom: 30px;
+    margin-bottom: 26px;
     padding: 20px;
-    background: #f8f9fa;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    background: var(--site-surface);
+    border: 2px solid var(--site-border);
+    border-radius: 24px;
+    box-shadow: var(--site-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--site-yellow);
+    box-shadow: var(--site-shadow-hover);
 }
 
 .game-thumbnail {
     flex-shrink: 0;
     width: 160px;
     height: 120px;
-    background: #e9ecef;
-    border-radius: 8px;
+    background: var(--site-yellow-tint);
+    border: 2px solid var(--site-border);
+    border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 48px;
-    color: #6c757d;
+    color: var(--site-muted);
     overflow: hidden;
 }
 
@@ -30,46 +39,54 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
 }
 
 .game-info {
     flex: 1;
+    min-width: 0;
 }
 
 .game-title {
-    margin-top: 0;
-    margin-bottom: 8px;
-    color: #1a1a2e;
+    margin: 0 0 10px;
+    font-size: 1.45rem;
+    color: var(--site-heading);
 }
 
 .game-meta {
     font-size: 0.85em;
-    color: #6c757d;
-    margin-bottom: 8px;
+    color: var(--site-muted);
+    margin-bottom: 10px;
     display: flex;
-    gap: 16px;
+    gap: 8px 10px;
     flex-wrap: wrap;
 }
 
 .game-meta span {
-    background: #e9ecef;
-    padding: 2px 10px;
-    border-radius: 12px;
+    background: var(--site-yellow-soft);
+    color: #7a5c10;
+    padding: 3px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--site-border);
+    font-weight: 700;
 }
 
 .game-desc {
-    margin-bottom: 12px;
-    color: #6c757d;
+    margin-bottom: 14px;
+    color: var(--site-text);
+    line-height: 1.75;
 }
 
 .game-actions {
     margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 .download-btn {
-    display: inline-block;
-    margin-right: 8px;
-    margin-bottom: 4px;
+    display: inline-flex;
+    margin: 0;
 }
 
 @media (max-width: 600px) {
@@ -80,5 +97,11 @@
     .game-thumbnail {
         width: 100%;
         height: 150px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .game-card {
+        transition: none;
     }
 }
