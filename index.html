@@ -3,55 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="0; url=pages/home.html">
-    <title>跳转中…</title>
+    <title>我的免费网站(正在施工中...)</title>
+    <meta name="description" content="新建der文件夹的个人主页：游戏作品、软件与开发工具下载、交流社区与个人里程碑">
     <meta name="theme-color" content="#fffdf6">
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <!-- 字体：Nunito（正文） + 站酷快乐体（标题） -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/nunito@5/index.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zcool-kuaile@5/400.css">
-    <style>
-        body {
-            background-color: #fffdf6;
-            background-image: radial-gradient(rgba(255, 201, 60, 0.3) 1.5px, transparent 1.6px);
-            background-size: 28px 28px;
-            color: #4a3f2a;
-            font-family: "Nunito Variable", "Nunito", "PingFang SC", "Microsoft YaHei", "微软雅黑", system-ui, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-        .redirect {
-            background: #ffffff;
-            border: 2px solid #ffe9a6;
-            border-radius: 26px;
-            padding: 30px 28px;
-            max-width: 420px;
-            box-shadow: 0 14px 34px rgba(214, 160, 20, 0.16);
-            text-align: center;
-        }
-        p {
-            color: #4a3f2a;
-            line-height: 1.7;
-        }
-        a {
-            color: #a06b00;
-            font-weight: 700;
-            text-decoration-color: rgba(255, 193, 60, 0.85);
-            text-underline-offset: 0.25em;
-        }
-        a:hover {
-            color: #7c5200;
-        }
-    </style>
+    <!-- Pico.css 基础样式 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <!-- 全站公共样式 -->
+    <link rel="stylesheet" href="assets/css/base.css">
+    <!-- 本页样式 -->
+    <link rel="stylesheet" href="assets/css/home.css">
+    <!-- 全站导航组件 -->
+    <script src="assets/js/site.js" defer></script>
 </head>
-<body>
-    <div class="redirect">
-        <p>📂 页面正在加载跳转到首页，请稍候...</p>
-        <p>如果没有自动跳转，请点击 <a href="pages/home.html">前往首页</a>。</p>
-    </div>
+<body data-page="home">
+    <site-nav></site-nav>
+
+    <main class="container">
+        <h1>🎉欢迎来到 新建文件夹 的web主页</h1>
+
+        <a href="https://space.bilibili.com/588753697?spm_id_from=333.1007.0.0" class="promo-card" target="_blank" rel="noopener noreferrer">
+            <img src="assets/images/games/tower-of-duel-7.png" alt="Subcultural Revolution 游戏预告图">
+            <div class="promo-info">
+                <div class="promo-title">对决之塔7联机对战上线</div>
+                <div class="promo-subtitle">在游戏的0.6版本中加入了联机对战功能，截止0.7版本修复优化了许多联机体验，一切正常，您可以下载游戏并体验，或是从社群中给我们反馈。</div>
+                <!-- <p class="promo-desc">正在开发中的独特题材现代大战略游戏，成为万千亚文化群体中的一员，带领您的文化席卷全球。</p> -->
+                <small>内容发布于2026.11.8</small>
+            </div>
+        </a>
+
+        <a href="https://space.bilibili.com/588753697?spm_id_from=333.1007.0.0" class="promo-card" target="_blank" rel="noopener noreferrer">
+            <img src="assets/images/games/subculture-revolution.png" alt="Subcultural Revolution 游戏预告图">
+            <div class="promo-info">
+                <div class="promo-title">Subcultural Revolution · 亚文化革命</div>
+                <div class="promo-subtitle">游戏开发中 · 点击直达 B 站第一开发视频</div>
+                <p class="promo-desc">正在开发中的独特题材现代大战略游戏，成为万千亚文化群体中的一员，带领您的文化席卷全球。</p>
+                <small>内容发布于2026.8.12</small>
+            </div>
+        </a>
+
+        <a href="pages/about.html" class="jump-panel">
+            <div class="label"><span>👤</span><strong>个人简介 · 关于我</strong></div>
+            <p>了解我的背景、技能和创作理念，看看这个网站背后的主人是谁。</p>
+        </a>
+
+        <a href="pages/milestone.html" class="jump-panel">
+            <div class="label"><span>🏆</span><strong>查看我的个人2026里程碑</strong></div>
+            <p>从积木编程到 Godot 引擎，这里展示我的成长历程与未来目标。</p>
+        </a>
+
+        <!-- ===== 大卡片横幅 ===== -->
+        <a href="pages/game.html" class="hero-card">
+            <div class="overlay"></div>
+            <div class="content">
+                <h2>🎮 我的游戏作品</h2>
+                <p>点击这里浏览游戏作品 · 支持下载试玩</p>
+                <span class="btn">立即探索 →</span>
+            </div>
+        </a>
+
+        <!-- 建站纪念 -->
+        <div class="anniversary">
+            <div class="anniversary-icon">🎉</div>
+            <h2>🎊 建站纪念 · 2026年7月16日</h2>
+            <p>
+                今天，<strong>新建der文件夹</strong> 的个人网站正式诞生啦！<br>
+                这里会陆续收录我开发的游戏、软件和各种小工具。<br>
+                <span class="anniversary-badge">🚀 持续更新中，欢迎常来看看</span>
+            </p>
+        </div>
+
+        <small>已经到底了!</small>
+    </main>
 </body>
 </html>

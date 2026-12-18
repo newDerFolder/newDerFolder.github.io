@@ -9,13 +9,13 @@
 
 ```
 .
-├── index.html                  # 站点入口，自动跳转到 pages/home.html
+├── index.html                  # 首页（站点入口，内容直接放在根目录）
 ├── 404.html                    # 404 页面 + 旧版 /scene/page/*.html 链接自动跳转
 ├── .nojekyll                   # 关闭 GitHub Pages 的 Jekyll 处理
 ├── .gitignore
 ├── README.md
 ├── pages/                      # 各个页面（同级目录，互相以文件名链接）
-│   ├── home.html               # 首页
+│   ├── home.html               # 旧地址跳转页 → ../index.html
 │   ├── game.html               # 游戏作品集（使用 <game-card> 组件）
 │   ├── software.html           # 软件下载（施工中）
 │   ├── tools.html              # 开发工具下载
@@ -54,14 +54,14 @@ Fontsource 加载（正文 Nunito，标题站酷快乐体），离线时自动�
 python -m http.server 8000
 ```
 
-然后访问 <http://localhost:8000/>（会自动跳转到 `pages/home.html`）。
+然后访问 <http://localhost:8000/>（直接展示根目录 `index.html` 首页）。
 
 > 注意：`python -m http.server` 不会像 GitHub Pages 那样在找不到页面时返回
 > `404.html`，因此旧链接自动跳转需要在部署后验证。
 
 ## 页面约定
 
-每个 `pages/*.html` 遵循相同的结构：
+除首页直接放在根目录 `index.html` 外，其他页面都在 `pages/` 下并遵循相同的结构：
 
 ```html
 <!DOCTYPE html>
@@ -92,9 +92,10 @@ python -m http.server 8000
 ```
 
 - 页面里不要写内联 `<style>` / `<script>` / `onclick`，样式和脚本都放到 `assets/` 下。
-- 页面位于 `pages/`，引用资源一律用相对路径 `../assets/...`，页面之间直接写文件名（如 `game.html`）。
+- 所有页面引用资源一律用相对路径：根目录 `index.html` 用 `assets/...`、`pages/xxx.html`；`pages/` 下的页面用 `../assets/...`，指向根目录首页用 `../index.html`，指向其他页面直接写文件名（如 `game.html`）。
 - CSS 文件里的 `url(...)` 相对于 **CSS 文件自身** 解析（如 `about.css` 中为 `url("../images/backgrounds/ts-background.png")`）。
 - 外链使用 `target="_blank"` 时一律补 `rel="noopener noreferrer"`。
+- `pages/home.html` 与 `pages/links.html` 只是旧地址跳转占位页（`noindex`），不参与导航。
 
 ## 导航栏如何维护
 
@@ -102,12 +103,12 @@ python -m http.server 8000
 
 ```js
 const NAV_ITEMS = [
-    { page: 'home', href: 'home.html', label: '🏠 首页' },
+    { page: 'home', href: 'index.html', label: '🏠 首页' },
     // ...
 ];
 ```
 
-- `href` 是相对 `pages/` 目录的文件名；
+- 首页 `href` 为根目录的 `index.html`，其余 `href` 是相对 `pages/` 目录的文件名；`site.js` 会根据当前页面在根目录还是 `pages/` 自动拼出正确的相对路径；
 - 当前页高亮由 `<body data-page="...">` 判断（`page` 字段与 `data-page` 对应），样式在 `base.css` 的 `site-nav a[aria-current="page"]` 中；
 - 新增页面时：在 `pages/` 下新建 HTML、在 `NAV_ITEMS` 添加一项，并同步更新 `404.html` 中的 `PAGES` 列表（仅旧地址跳转用）。
 
@@ -169,14 +170,16 @@ const NAV_ITEMS = [
 
 - 仓库为 GitHub Pages 用户站点（`newDerFolder.github.io`），站点从仓库根目录直接发布；
 - `.nojekyll` 为空文件，用来跳过 Jekyll 处理、按原样发布静态文件；
+- 首页就是根目录的 `index.html`，不再经过跳转页；
 - 旧版页面地址 `/scene/page/<name>.html` 会命中 `404.html`，其中的脚本会自动跳转到
-  `/pages/<name>.html`（保留查询参数与 hash）；未知路径则显示 404 提示页和返回首页按钮。
+  `/pages/<name>.html`（`home` 直接到 `/index.html`，保留查询参数与 hash）；未知路径则显示 404 提示页和返回首页按钮。
+- 旧地址 `/pages/home.html`、`/pages/links.html` 保留为跳转占位页，分别转到 `/index.html` 和 `/pages/community.html`。
 
 ### 旧 → 新路径对照
 
 | 旧路径 | 新路径 |
 |---|---|
-| `/scene/page/home.html` | `/pages/home.html` |
+| `/scene/page/home.html` | `/index.html` |
 | `/scene/page/game.html` | `/pages/game.html` |
 | `/scene/page/software.html` | `/pages/software.html` |
 | `/scene/page/tools.html` | `/pages/tools.html` |

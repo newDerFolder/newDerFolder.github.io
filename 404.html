@@ -22,7 +22,8 @@
             var name = (rest ? rest.replace(/\.html$/i, '') : 'home').toLowerCase();
             if (PAGES.indexOf(name) === -1) return;
 
-            window.location.replace('/pages/' + name + '.html' + window.location.search + window.location.hash);
+            var target = name === 'home' ? '/index.html' : '/pages/' + name + '.html';
+            window.location.replace(target + window.location.search + window.location.hash);
         })();
     </script>
     <style>
@@ -98,10 +99,10 @@
         <div class="icon">🐤</div>
         <h1>页面不存在或已移动</h1>
         <p>你访问的页面可能已被删除、重命名，或者暂时不可用。</p>
-        <p><a href="/pages/home.html" class="home-btn">返回首页</a></p>
+        <p><a href="/index.html" class="home-btn">返回首页</a></p>
         <p class="hint">如果你收藏的是旧地址（<code>/scene/page/...</code>），页面会自动跳转到新地址。</p>
         <noscript>
-            <p class="hint">你的浏览器未启用 JavaScript，可能需要手动前往 <code>/pages/home.html</code>。</p>
+            <p class="hint">你的浏览器未启用 JavaScript，可能需要手动前往 <code>/index.html</code>。</p>
         </noscript>
     </div>
 </body>
