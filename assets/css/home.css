@@ -137,6 +137,147 @@ h1 {
     line-height: 1.7;
 }
 
+/* ===== 最近文章 ===== */
+.recent-articles {
+    margin: 30px 0 0;
+}
+
+.recent-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: 14px;
+}
+
+.recent-head h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--site-heading);
+}
+
+.recent-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 18px;
+    border-radius: 999px;
+    background: var(--site-surface);
+    border: 2px solid var(--site-border);
+    color: var(--site-heading);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(214, 160, 20, 0.08);
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.recent-all:hover,
+.recent-all:focus-visible {
+    background: var(--site-yellow-tint);
+    border-color: var(--site-yellow-strong);
+    color: var(--site-heading);
+    transform: translateX(2px);
+    box-shadow: 0 4px 12px rgba(214, 160, 20, 0.16);
+}
+
+.recent-list {
+    display: grid;
+    gap: 14px;
+}
+
+.recent-empty {
+    padding: 26px 20px;
+    text-align: center;
+    color: #6b5a34;
+    line-height: 1.8;
+    background: linear-gradient(180deg, #fffdf3 0%, #fff9e0 100%);
+    border: 2px dashed var(--site-yellow-strong);
+    border-radius: 22px;
+    box-shadow: var(--site-shadow);
+}
+
+.recent-empty a {
+    color: var(--site-link);
+    font-weight: 700;
+}
+
+.recent-card {
+    display: block;
+    padding: 18px 22px;
+    background: var(--site-surface);
+    border: 2px solid var(--site-border);
+    border-radius: 22px;
+    box-shadow: var(--site-shadow);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.recent-card:hover,
+.recent-card:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--site-yellow);
+    background: linear-gradient(180deg, #ffffff 0%, #fff7d6 100%);
+    box-shadow: var(--site-shadow-hover);
+    color: inherit;
+}
+
+.recent-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-bottom: 6px;
+}
+
+.recent-card-title {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.35;
+    color: var(--site-heading);
+}
+
+.recent-date {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 11px;
+    border-radius: 999px;
+    background: var(--site-yellow-soft);
+    border: 1px solid var(--site-border);
+    color: #7a5c10;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.recent-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.recent-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--site-yellow-tint);
+    border: 1px solid var(--site-border);
+    color: #7a5c10;
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.recent-card-summary {
+    margin: 0;
+    color: var(--site-text);
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
 /* ===== 建站纪念 ===== */
 .anniversary {
     margin: 40px 0 24px;
@@ -205,10 +346,20 @@ main > small {
     .hero-card .content p {
         font-size: 1rem;
     }
+    .recent-card {
+        padding: 16px;
+    }
+    .recent-card-title {
+        font-size: 1.1rem;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .anniversary-icon {
         animation: none;
+    }
+    .recent-all,
+    .recent-card {
+        transition: none;
     }
 }

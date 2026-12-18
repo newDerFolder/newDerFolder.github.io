@@ -18,6 +18,9 @@
     <link rel="stylesheet" href="assets/css/home.css">
     <!-- 全站导航组件 -->
     <script src="assets/js/site.js" defer></script>
+    <!-- 首页「最近文章」：文章数据读取 + 渲染 -->
+    <script src="assets/js/articles-data.js" defer></script>
+    <script src="assets/js/home-articles.js" defer></script>
 </head>
 <body data-page="home">
     <site-nav></site-nav>
@@ -36,10 +39,15 @@
             <p>从积木编程到 Godot 引擎，这里展示我的成长历程与未来目标。</p>
         </a>
 
-        <a href="pages/articles.html" class="jump-panel">
-            <div class="label"><span>📝</span><strong>文章 · 开发随笔</strong></div>
-            <p>记录游戏开发的过程、插件制作的心得，还有一些日常的小想法，欢迎来看看。</p>
-        </a>
+        <section class="recent-articles" aria-labelledby="recentArticlesTitle">
+            <div class="recent-head">
+                <h2 id="recentArticlesTitle">📝 最近文章</h2>
+                <a class="recent-all" href="pages/articles.html">查看全部文章 →</a>
+            </div>
+            <div id="recentArticleList" class="recent-list" aria-live="polite">
+                <div class="recent-empty">📖 文章加载中...</div>
+            </div>
+        </section>
 
         <!-- ===== 大卡片横幅 ===== -->
         <a href="pages/game.html" class="hero-card">

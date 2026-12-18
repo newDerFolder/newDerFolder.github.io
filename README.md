@@ -40,7 +40,9 @@
     │   ├── site.js             # 全站组件：<site-nav> 导航、<about-widget> 左侧小部件、设置弹窗
     │   ├── game-card.js        # 游戏卡片组件 <game-card>
     │   ├── markdown.js         # 轻量 Markdown 渲染器（window.renderMarkdown，无第三方依赖）
-    │   ├── articles.js         # 文章页：读取 articles/ 并渲染列表 / 阅读页
+    │   ├── articles-data.js    # 文章数据读取（index.json + front matter，文章页与首页共用）
+    │   ├── articles.js         # 文章页：渲染文章列表 / 阅读页
+    │   ├── home-articles.js    # 首页「最近文章」：展示最新三篇文章
     │   ├── about.js            # about 页滚动显现效果
     │   └── milestone.js        # milestone 页施工提示弹窗
     └── images/
@@ -134,6 +136,7 @@ summary: 列表页展示的一句话简介
 - 文章列表按 `date` 倒序排列；点击卡片进入阅读页（地址形如 `articles.html#文件名去掉.md`，也支持 `?post=slug`），「返回文章列表」按钮回到列表；
 - 正文由 `assets/js/markdown.js`（无第三方依赖）渲染，支持标题、段落、粗体/斜体/删除线、行内代码、围栏代码块、引用、有序/无序列表、链接、图片、分隔线；渲染前会转义 HTML；正文里的相对链接（如 `community.html`）相对于 `pages/articles.html` 解析；
 - 新增文章两步：在 `articles/` 下新建 `.md` 文件 → 把文件名加入 `articles/index.json`；
+- 首页 `index.html` 的「📝 最近文章」区域会自动展示按 `date` 倒序的最新 **3 篇**文章（`assets/js/home-articles.js`，读取逻辑复用 `articles-data.js`，`MAX_ARTICLES` 可改数量），卡片跳到 `pages/articles.html#<slug>`，右上角「查看全部文章 →」进入文章列表页；
 - 读取 Markdown 用的是 `fetch()`，需要通过本地服务器或线上地址（http / https）访问，直接双击打开 html 文件会提示加载失败。
 
 ## 导航栏如何维护
