@@ -30,7 +30,7 @@
     │   ├── tools.css  community.css  milestone.css
     │   └── game-card.css       # <game-card> 组件样式
     ├── js/
-    │   ├── site.js             # 全站导航组件 <site-nav>
+    │   ├── site.js             # 全站组件：<site-nav> 导航、<about-widget> 左侧小部件、设置弹窗
     │   ├── game-card.js        # 游戏卡片组件 <game-card>
     │   ├── about.js            # about 页滚动显现效果
     │   └── milestone.js        # milestone 页施工提示弹窗
@@ -83,6 +83,7 @@ python -m http.server 8000
 </head>
 <body data-page="<页面名，如 home>">
     <site-nav></site-nav>
+    <about-widget></about-widget>
 
     <main class="container">
         <!-- 页面内容 -->
@@ -95,7 +96,13 @@ python -m http.server 8000
 - 所有页面引用资源一律用相对路径：根目录 `index.html` 用 `assets/...`、`pages/xxx.html`；`pages/` 下的页面用 `../assets/...`，指向根目录首页用 `../index.html`，指向其他页面直接写文件名（如 `game.html`）。
 - CSS 文件里的 `url(...)` 相对于 **CSS 文件自身** 解析（如 `about.css` 中为 `url("../images/backgrounds/ts-background.png")`）。
 - 外链使用 `target="_blank"` 时一律补 `rel="noopener noreferrer"`。
-- `pages/home.html` 与 `pages/links.html` 只是旧地址跳转占位页（`noindex`），不参与导航。
+- `<site-nav>` 和 `<about-widget>` 都放在 `<body>` 开头（导航之后），由 `site.js` 渲染；`pages/about.html` 本身是个人介绍页，不放 `<about-widget>`（不会触发两栏布局）；`pages/home.html` 与 `pages/links.html` 只是旧地址跳转占位页（`noindex`），不需要这两个组件。
+
+## 左侧 About Me 小部件与设置
+
+- 每个页面左侧的 About Me 小卡片由 `<about-widget>` 渲染（`assets/js/site.js` 中维护内容），在宽度 ≥ 1100px 的屏幕上显示为左侧粘性栏（`body.aw-on` 会把页面变成「左栏 + 右栏」网格）；窄屏下自动隐藏，不占布局。「关于我」页本身不放这个小部件。
+- 导航最右侧的齿轮按钮打开「网站设置」弹窗，其中的开关控制小部件的显示/隐藏，选择保存在 `localStorage` 的 `ndf:about-widget` 键（`'on'` / `'off'`，默认开启）。
+- 设置弹窗的 DOM 由 `site.js` 动态创建并挂到 `<body>`，样式在 `base.css` 的 `.site-settings-*` 中。
 
 ## 导航栏如何维护
 
