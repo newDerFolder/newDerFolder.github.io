@@ -67,14 +67,21 @@ p, li {
     background: linear-gradient(90deg, var(--site-yellow-strong), var(--site-yellow));
 }
 
-.studio-card {
+.studio-card,
+.assets-card {
     text-decoration: none;
     color: inherit;
     background: linear-gradient(180deg, #ffffff 0%, #fffdf3 100%);
 }
 
+.assets-card {
+    margin-top: 22px;
+}
+
 .studio-card:hover,
-.studio-card:focus-visible {
+.studio-card:focus-visible,
+.assets-card:hover,
+.assets-card:focus-visible {
     transform: translateY(-4px);
     border-color: var(--site-yellow);
     background: linear-gradient(180deg, #ffffff 0%, #fff7d6 100%);
@@ -103,7 +110,8 @@ p, li {
     transition: transform 0.2s ease;
 }
 
-.studio-card:hover .icon {
+.studio-card:hover .icon,
+.assets-card:hover .icon {
     transform: rotate(-8deg) scale(1.06);
 }
 
@@ -201,7 +209,9 @@ p, li {
 .feature-card .feature-actions a[role="button"]:hover,
 .feature-card .feature-actions a[role="button"]:focus-visible,
 .studio-card:hover .feature-button,
-.studio-card:focus-visible .feature-button {
+.studio-card:focus-visible .feature-button,
+.assets-card:hover .feature-button,
+.assets-card:focus-visible .feature-button {
     background: var(--site-yellow);
     border-color: var(--site-yellow);
     color: var(--site-heading) !important;
