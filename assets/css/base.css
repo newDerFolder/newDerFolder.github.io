@@ -152,6 +152,13 @@ site-nav:not(:defined) {
     min-height: 62px;
 }
 
+/* 导航栏内容容器：相对定位，供右侧齿轮按钮绝对定位使用 */
+site-nav nav {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
 site-nav ul {
     display: flex;
     justify-content: center;
@@ -159,7 +166,8 @@ site-nav ul {
     flex-wrap: wrap;
     gap: 8px;
     margin: 0 auto;
-    padding: 0 18px;
+    /* 左右等宽留白，右侧给齿轮按钮让位，同时保证导航项始终真正居中 */
+    padding: 0 64px;
     max-width: 1200px;
     list-style: none;
 }
@@ -212,8 +220,12 @@ site-nav a[role="button"][aria-current="page"]:focus-visible {
     box-shadow: 0 4px 12px rgba(214, 160, 20, 0.28);
 }
 
-/* ===== 导航里的齿轮设置按钮 ===== */
+/* ===== 导航里的齿轮设置按钮（固定在右侧，不参与导航项的居中排布） ===== */
 site-nav .nav-settings-item {
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    transform: translateY(-50%);
     display: flex;
     align-items: center;
 }
@@ -579,7 +591,11 @@ footer {
     }
     site-nav ul {
         gap: 6px 8px;
-        padding: 0 10px;
+        /* 右侧多留出齿轮按钮的宽度，避免内容换行后与齿轮重叠 */
+        padding: 0 46px 0 10px;
+    }
+    site-nav .nav-settings-item {
+        right: 10px;
     }
     site-nav a[role="button"] {
         min-height: 34px;

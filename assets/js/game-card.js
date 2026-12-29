@@ -29,11 +29,12 @@ class GameCard extends HTMLElement {
                 downloadElements.forEach(el => {
                     const platform = el.getAttribute('platform') || '下载';
                     const url = el.getAttribute('url') || '#';
-                    downloadsHTML += `<a href="${url}" class="download-btn" role="button">📥 ${platform}</a> `;
+                    // 新标签页打开，避免当前作品集页面被下载链接替换
+                    downloadsHTML += `<a href="${url}" target="_blank" rel="noopener noreferrer" class="download-btn" role="button">📥 ${platform}</a> `;
                 });
             } else {
                 const fallbackLink = this.getAttribute('link') || '#';
-                downloadsHTML = `<a href="${fallbackLink}" class="download-btn" role="button">📥 下载软件</a>`;
+                downloadsHTML = `<a href="${fallbackLink}" target="_blank" rel="noopener noreferrer" class="download-btn" role="button">📥 下载软件</a>`;
             }
         }
 
