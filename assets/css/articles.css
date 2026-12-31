@@ -1,5 +1,15 @@
 /* articles.html —— 文章列表与阅读 */
 
+/* 回忆录（front matter: type: 回忆录）专用的淡紫色点缀，与普通文章的黄色区分开 */
+:root {
+    --memoir-soft: #efe6ff;
+    --memoir-tint: #f8f4ff;
+    --memoir-border: #d7c4ff;
+    --memoir-strong: #c9b3f5;
+    --memoir-text: #6a4ea8;
+    --memoir-heading: #3f2f6b;
+}
+
 h1, h2, h3, h4, h5, h6 {
     color: var(--site-heading);
 }
@@ -144,6 +154,68 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--site-heading);
 }
 
+/* 回忆录年份选项卡：淡紫色 + 书签小图标 */
+.article-year-btn--memoir {
+    background: var(--memoir-tint);
+    border-color: var(--memoir-border);
+    color: var(--memoir-text);
+}
+
+.article-year-btn--memoir:hover,
+.article-year-btn--memoir:focus-visible {
+    background: var(--memoir-soft);
+    border-color: var(--memoir-strong);
+    color: var(--memoir-heading);
+    box-shadow: 0 4px 12px rgba(120, 90, 190, 0.18);
+}
+
+.article-year-btn--memoir.active {
+    background: var(--memoir-strong);
+    border-color: var(--memoir-strong);
+    color: var(--memoir-heading);
+    box-shadow: 0 4px 12px rgba(120, 90, 190, 0.26);
+}
+
+.article-year-btn--memoir.active:hover,
+.article-year-btn--memoir.active:focus-visible {
+    background: #bda3f0;
+    border-color: #bda3f0;
+}
+
+.article-year-btn--memoir .article-year-count {
+    background: var(--memoir-soft);
+    color: var(--memoir-text);
+}
+
+.article-year-btn--memoir.active .article-year-count {
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--memoir-heading);
+}
+
+.article-year-icon {
+    font-size: 0.78em;
+    line-height: 1;
+}
+
+/* 文章类型徽章（普通文章不显示） */
+.article-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.article-badge--memoir {
+    background: var(--memoir-soft);
+    border: 1px solid var(--memoir-border);
+    color: var(--memoir-text);
+}
+
 /* ===== 文章列表卡片 ===== */
 
 .article-list {
@@ -232,6 +304,32 @@ h1, h2, h3, h4, h5, h6 {
     margin-bottom: 0;
 }
 
+/* 回忆录卡片：淡紫底色 + 虚线边框，和普通文章卡片区分 */
+.article-card--memoir {
+    background: linear-gradient(180deg, #ffffff 0%, var(--memoir-tint) 100%);
+    border-style: dashed;
+    border-color: var(--memoir-border);
+}
+
+.article-card--memoir:hover,
+.article-card--memoir:focus-visible {
+    border-color: var(--memoir-strong);
+    background: linear-gradient(180deg, #ffffff 0%, var(--memoir-soft) 100%);
+    box-shadow: 0 16px 36px rgba(120, 90, 190, 0.2);
+}
+
+.article-card--memoir .article-date {
+    background: var(--memoir-soft);
+    border-color: var(--memoir-border);
+    color: var(--memoir-text);
+}
+
+.article-card--memoir .article-tag {
+    background: var(--memoir-tint);
+    border-color: var(--memoir-border);
+    color: var(--memoir-text);
+}
+
 /* ===== 文章阅读 ===== */
 
 .article-detail {
@@ -270,6 +368,28 @@ h1, h2, h3, h4, h5, h6 {
     border: 2px solid var(--site-border);
     border-radius: 28px;
     box-shadow: var(--site-shadow);
+}
+
+/* 回忆录阅读页：淡紫色点缀 */
+.article-paper--memoir {
+    background: linear-gradient(180deg, #ffffff 0%, var(--memoir-tint) 100%);
+    border-color: var(--memoir-border);
+}
+
+.article-paper--memoir .article-detail-meta {
+    border-bottom-color: var(--memoir-border);
+}
+
+.article-paper--memoir .article-date {
+    background: var(--memoir-soft);
+    border-color: var(--memoir-border);
+    color: var(--memoir-text);
+}
+
+.article-paper--memoir .article-tag {
+    background: var(--memoir-tint);
+    border-color: var(--memoir-border);
+    color: var(--memoir-text);
 }
 
 .article-detail-title {

@@ -24,6 +24,13 @@
             .filter(Boolean);
     }
 
+    // 文章类型：front matter 的 type 写「回忆录」或 memoir 即为回忆录，其余（含省略）为普通文章
+    function normalizeType(value) {
+        const text = String(value || '').trim();
+        if (/回忆|memoir/i.test(text)) return 'memoir';
+        return 'article';
+    }
+
     // 解析开头的 front matter（--- ... ---），没有则整篇当正文
     function parseFrontMatter(text) {
         const clean = String(text || '').replace(/^\uFEFF/, '');
@@ -66,6 +73,7 @@
                     file,
                     title: meta.title || slug,
                     date: meta.date || '',
+                    type: normalizeType(meta.type),
                     tags: splitTags(meta.tags),
                     summary: meta.summary || '',
                 };
@@ -89,6 +97,7 @@
         parseFrontMatter,
         slugFromFile,
         splitTags,
+        normalizeType,
         normalizeIndex,
     };
 })(window);

@@ -133,42 +133,80 @@ a[role="button"]:focus-visible {
     box-shadow: 0 8px 18px rgba(214, 160, 20, 0.3);
 }
 
-/* ===== 站点导航栏（由 assets/js/site.js 的 <site-nav> 渲染） ===== */
+/* ===== 站点导航栏（由 assets/js/site.js 的 <site-nav> 渲染） =====
+   悬浮式胶囊导航条：距离屏幕左右两边留白，不占满整个横向区域 */
 site-nav {
     display: block;
     position: sticky;
     top: 0;
     z-index: 999;
-    padding: 10px 0;
-    background: rgba(255, 253, 246, 0.92);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    border-bottom: 2px solid var(--site-border);
-    box-shadow: 0 4px 18px rgba(214, 160, 20, 0.06);
+    padding: 12px 20px 0;
+    pointer-events: none;
 }
 
 /* 脚本加载前先预留导航高度，避免布局跳动 */
 site-nav:not(:defined) {
-    min-height: 62px;
+    min-height: 66px;
 }
 
-/* 导航栏内容容器：相对定位，供右侧齿轮按钮绝对定位使用 */
+/* 导航条本体：左侧站点图标 + 名称，中间导航项，右侧齿轮 */
 site-nav nav {
     position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     max-width: 1200px;
     margin: 0 auto;
+    padding: 7px 12px 7px 14px;
+    pointer-events: auto;
+    background: rgba(255, 253, 246, 0.92);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 2px solid var(--site-border);
+    border-radius: var(--site-radius-pill);
+    box-shadow: 0 8px 24px rgba(214, 160, 20, 0.14);
+}
+
+/* 站点品牌：图标 + 「文件夹小站」 */
+site-nav .nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    padding: 2px 4px 2px 2px;
+    color: var(--site-heading);
+    font-family: var(--site-font-display);
+    font-size: 1.08rem;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.18s ease;
+}
+
+site-nav .nav-brand:hover,
+site-nav .nav-brand:focus-visible {
+    color: var(--site-heading);
+    transform: translateY(-1px);
+}
+
+site-nav .nav-brand-icon {
+    display: block;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    box-shadow: 0 2px 6px rgba(214, 160, 20, 0.22);
 }
 
 site-nav ul {
     display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 auto;
-    /* 左右等宽留白，右侧给齿轮按钮让位，同时保证导航项始终真正居中 */
-    padding: 0 64px;
-    max-width: 1200px;
+    gap: 6px 8px;
+    margin: 0;
+    padding: 0;
     list-style: none;
 }
 
@@ -220,18 +258,10 @@ site-nav a[role="button"][aria-current="page"]:focus-visible {
     box-shadow: 0 4px 12px rgba(214, 160, 20, 0.28);
 }
 
-/* ===== 导航里的齿轮设置按钮（固定在右侧，不参与导航项的居中排布） ===== */
-site-nav .nav-settings-item {
-    position: absolute;
-    top: 50%;
-    right: 18px;
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-}
-
+/* ===== 导航里的齿轮设置按钮（贴在导航条右侧） ===== */
 site-nav button.nav-gear {
     display: inline-flex;
+    flex: none;
     align-items: center;
     justify-content: center;
     width: 38px;
@@ -585,17 +615,35 @@ footer {
 }
 
 /* ===== 小屏适配 ===== */
+/* 中等屏幕：收起站点名称文字，只保留图标，给导航项让位 */
+@media (max-width: 780px) {
+    site-nav .nav-brand-name {
+        display: none;
+    }
+    site-nav .nav-brand {
+        padding: 0;
+    }
+    site-nav nav {
+        gap: 6px;
+        padding: 6px 8px 6px 10px;
+        border-radius: 26px;
+    }
+}
+
 @media (max-width: 600px) {
     site-nav {
-        padding: 6px 0;
+        padding: 8px 10px 0;
+    }
+    site-nav nav {
+        align-items: flex-start;
+    }
+    site-nav .nav-brand,
+    site-nav button.nav-gear {
+        margin-top: 3px;
     }
     site-nav ul {
-        gap: 6px 8px;
-        /* 右侧多留出齿轮按钮的宽度，避免内容换行后与齿轮重叠 */
-        padding: 0 46px 0 10px;
-    }
-    site-nav .nav-settings-item {
-        right: 10px;
+        gap: 5px 6px;
+        justify-content: flex-start;
     }
     site-nav a[role="button"] {
         min-height: 34px;
@@ -607,6 +655,10 @@ footer {
         height: 34px;
         min-height: 34px;
         font-size: 0.92rem;
+    }
+    site-nav .nav-brand-icon {
+        width: 28px;
+        height: 28px;
     }
 }
 

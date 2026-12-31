@@ -25,15 +25,21 @@
             return;
         }
         listEl.innerHTML = items.map((article) => {
+            const memoir = article.type === 'memoir';
             const tags = article.tags
                 .map((tag) => '<span class="recent-tag"># ' + esc(tag) + '</span>')
                 .join('');
             const summary = article.summary
                 ? '<p class="recent-card-summary">' + esc(article.summary) + '</p>'
                 : '';
+            const badge = memoir
+                ? '<span class="recent-badge recent-badge--memoir">📖 回忆录</span>'
+                : '';
             return (
-                '<a class="recent-card" href="' + ARTICLES_PAGE + '#' + encodeURIComponent(article.slug) + '">' +
+                '<a class="recent-card' + (memoir ? ' recent-card--memoir' : '') +
+                '" href="' + ARTICLES_PAGE + '#' + encodeURIComponent(article.slug) + '">' +
                 '<div class="recent-card-head">' +
+                badge +
                 '<h3 class="recent-card-title">' + esc(article.title) + '</h3>' +
                 (article.date ? '<span class="recent-date">📅 ' + esc(article.date) + '</span>' : '') +
                 '</div>' +

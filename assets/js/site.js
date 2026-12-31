@@ -4,6 +4,9 @@
 // 导航项只在这里维护一份：首页在站点根目录 index.html，其余页面在 pages/ 目录下。
 // 设置弹窗由 <site-nav> 里的齿轮按钮打开（“显示/隐藏左侧 About Me 小部件”，保存在 localStorage）。
 
+// 站点名称（显示在顶部栏左侧）
+const SITE_NAME = '文件夹小站';
+
 const NAV_ITEMS = [
     { page: 'home',      href: 'index.html',     label: '🏠 首页' },
     { page: 'articles',  href: 'articles.html',  label: '📝 文章' },
@@ -158,12 +161,14 @@ class SiteNav extends HTMLElement {
 
         this.innerHTML = `
             <nav aria-label="站点导航">
+                <a class="nav-brand" href="${paths.home}">
+                    <img class="nav-brand-icon" src="${paths.asset('images/favicon.svg')}" alt="">
+                    <span class="nav-brand-name">${SITE_NAME}</span>
+                </a>
                 <ul>
                     ${itemsHTML}
-                    <li class="nav-settings-item">
-                        <button type="button" class="nav-gear" id="siteSettingsBtn" aria-label="打开设置" title="设置" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteSettingsModal">⚙️</button>
-                    </li>
                 </ul>
+                <button type="button" class="nav-gear" id="siteSettingsBtn" aria-label="打开设置" title="设置" aria-haspopup="dialog" aria-expanded="false" aria-controls="siteSettingsModal">⚙️</button>
             </nav>`;
 
         setupSettings();

@@ -4,7 +4,7 @@
 
 (() => {
     const ARTICLES_DIR = '../articles/';
-    const SITE_TITLE = '我的作品集';
+    const SITE_TITLE = '文件夹小站';
 
     const listView = document.getElementById('articleListView');
     const detailView = document.getElementById('articleDetailView');
@@ -22,6 +22,10 @@
         if (fromDate) return fromDate[1];
         const fromFile = String(article.file || '').match(/^(\d{4})\//);
         return fromFile ? fromFile[1] : '';
+    }
+
+    function isMemoir(article) {
+        return article.type === 'memoir';
     }
 
     function filteredArticles() {
@@ -45,15 +49,18 @@
         filterEl.hidden = false;
         filterEl.innerHTML = options.map((year) => {
             const isAll = year === 'all';
-            const count = isAll
-                ? articles.length
-                : articles.filter((article) => articleYear(article) === year).length;
+            const yearArticles = isAll ? articles : articles.filter((article) => articleYear(article) === year);
+            const memoirYear = !isAll && yearArticles.some(isMemoir);
             const active = year === activeYear;
+            const classes = 'article-year-btn' +
+                (memoirYear ? ' article-year-btn--memoir' : '') +
+                (active ? ' active' : '');
             return (
-                '<button type="button" class="article-year-btn' + (active ? ' active' : '') +
-                '" data-year="' + year + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
-                (isAll ? '全部' : esc(year)) +
-                '<span class="article-year-count">' + count + '</span>' +
+                '<button type="button" class="' + classes + '" data-year="' + year +
+                '" aria-pressed="' + (active ? 'true' : 'false') + '"' +
+                (memoirYear ? ' title="回忆录年份"' : '') + '>' +
+                (isAll ? '全部' : (memoirYear ? '<span class="article-year-icon" aria-hidden="true">📖</span>' : '') + esc(year)) +
+                '<span class="article-year-count">' + yearArticles.length + '</span>' +
                 '</button>'
             );
         }).join('');
@@ -69,6 +76,9 @@
 
     function renderMeta(article) {
         const parts = [];
+        if (isMemoir(article)) {
+            parts.push('<span class="article-badge article-badge--memoir">📖 回忆录</span>');
+        }
         if (article.date) {
             parts.push('<span class="article-date">📅 ' + esc(article.date) + '</span>');
         }
@@ -91,15 +101,21 @@
             return;
         }
         listEl.innerHTML = items.map((article) => {
+            const memoir = isMemoir(article);
             const tags = article.tags
                 .map((tag) => '<span class="article-tag"># ' + esc(tag) + '</span>')
                 .join('');
             const summary = article.summary
                 ? '<p class="article-card-summary">' + esc(article.summary) + '</p>'
                 : '';
+            const badge = memoir
+                ? '<span class="article-badge article-badge--memoir">📖 回忆录</span>'
+                : '';
             return (
-                '<a class="article-card" href="#' + encodeURIComponent(article.slug) + '">' +
+                '<a class="article-card' + (memoir ? ' article-card--memoir' : '') +
+                '" href="#' + encodeURIComponent(article.slug) + '">' +
                 '<div class="article-card-head">' +
+                badge +
                 '<h2 class="article-card-title">' + esc(article.title) + '</h2>' +
                 (article.date ? '<span class="article-date">📅 ' + esc(article.date) + '</span>' : '') +
                 '</div>' +
@@ -125,7 +141,7 @@
         listView.hidden = true;
         detailView.hidden = false;
         detailBody.innerHTML =
-            '<div class="article-paper">' +
+            '<div class="article-paper' + (isMemoir(article) ? ' article-paper--memoir' : '') + '">' +
             '<h1 class="article-detail-title">' + esc(article.title) + '</h1>' +
             '<div class="article-detail-meta">' + renderMeta(article) + '</div>' +
             '<div class="article-content">' + article.html + '</div>' +
